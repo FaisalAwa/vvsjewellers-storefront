@@ -37,3 +37,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .env*.local
+
+# Local Netlify folder
+.netlify
+
+# Pipeline tooling
+.claude/
+claude-input/
