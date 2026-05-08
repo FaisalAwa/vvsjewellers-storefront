@@ -10,8 +10,10 @@
   "pages_remaining": [],
   "typescript_clean": true,
   "images_verified": true,
-  "github_repo": null,
-  "netlify_url": null,
+  "github_repo": "https://github.com/FaisalAwa/faisal-storefront",
+  "netlify_url": "https://faisal-storefront.netlify.app",
+  "netlify_site_id": "aea06511-6522-42b3-add3-1771eeb47d6f",
+  "netlify_status": "site_created_github_connect_pending",
   "created_at": "2026-05-08T00:00:00Z",
-  "last_updated": "2026-05-08T00:00:00Z"
+  "last_updated": "2026-05-09T00:00:00Z"
 }
