@@ -3,8 +3,23 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 export default async function FeaturedProducts() {
-  const products = await getProducts({ sortKey: 'BEST_SELLING', reverse: false });
+  let products;
+  try {
+    products = await getProducts({ sortKey: 'BEST_SELLING', reverse: false });
+  } catch {
+    products = [];
+  }
+
   const featured = products.slice(0, 3);
+
+  if (featured.length === 0) {
+    return (
+      <section className="px-20 py-20">
+        <h2 className="font-heading text-[32px] font-bold mb-10 text-brand-primary">Featured Products</h2>
+        <p className="text-muted">Products loading — check back soon.</p>
+      </section>
+    );
+  }
 
   return (
     <section className="px-20 py-20">
