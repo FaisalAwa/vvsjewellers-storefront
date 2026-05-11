@@ -1,9 +1,10 @@
 import { getProducts } from 'lib/shopify';
+import type { Product } from 'lib/shopify/types';
 import Image from 'next/image';
 import Link from 'next/link';
 
 export default async function FeaturedProducts() {
-  let products;
+  let products: Product[] = [];
   try {
     products = await getProducts({ sortKey: 'BEST_SELLING', reverse: false });
   } catch {
