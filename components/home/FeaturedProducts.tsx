@@ -1,25 +1,40 @@
-const PRODUCTS = [
-  { name: 'Performance Hoodie', price: '$89.00' },
-  { name: 'Training Shorts', price: '$54.00' },
-  { name: 'Movement Tee', price: '$39.00' },
-];
+import { getProducts } from 'lib/shopify';
+import Image from 'next/image';
+import Link from 'next/link';
 
-export default function FeaturedProducts() {
+export default async function FeaturedProducts() {
+  const products = await getProducts({ sortKey: 'BEST_SELLING', reverse: false });
+  const featured = products.slice(0, 3);
+
   return (
     <section className="px-20 py-20">
       <h2 className="font-heading text-[32px] font-bold mb-10 text-brand-primary">Featured Products</h2>
       <div className="grid grid-cols-3 gap-6">
-        {PRODUCTS.map((product) => (
-          <div key={product.name} className="bg-white rounded-lg shadow-sm overflow-hidden">
-            <div className="h-[240px] bg-surface" />
-            <div className="p-5">
-              <h3 className="text-base font-semibold text-brand-primary">{product.name}</h3>
-              <p className="text-brand-secondary text-lg font-bold mt-2">{product.price}</p>
-              <button className="mt-[14px] w-full bg-brand-primary text-white rounded-md py-3 text-sm hover:opacity-90 transition-opacity cursor-pointer">
-                Add to Cart
-              </button>
+        {featured.map((product) => (
+          <Link key={product.handle} href={`/product/${product.handle}`} className="bg-white rounded-lg shadow-sm overflow-hidden group">
+            <div className="relative h-[240px] bg-surface overflow-hidden">
+              {product.featuredImage ? (
+                <Image
+                  src={product.featuredImage.url}
+                  alt={product.featuredImage.altText || product.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                />
+              ) : (
+                <div className="h-full w-full bg-surface" />
+              )}
             </div>
-          </div>
+            <div className="p-5">
+              <h3 className="text-base font-semibold text-brand-primary">{product.title}</h3>
+              <p className="text-brand-secondary text-lg font-bold mt-2">
+                ${product.priceRange.minVariantPrice.amount}
+              </p>
+              <div className="mt-[14px] w-full bg-brand-primary text-white rounded-md py-3 text-sm text-center hover:opacity-90 transition-opacity cursor-pointer">
+                View Product
+              </div>
+            </div>
+          </Link>
         ))}
       </div>
     </section>
