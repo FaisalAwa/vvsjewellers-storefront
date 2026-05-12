@@ -4,14 +4,14 @@
   "shopify_api_version": "2024-07",
   "shopify_pending": false,
   "session1_complete": true,
-  "session2_complete": false,
+  "session2_complete": true,
   "pages_expected": ["home", "collection", "product", "cart"],
   "pages_done": ["home", "collection", "product", "cart"],
   "pages_remaining": [],
   "typescript_clean": true,
   "images_verified": true,
-  "github_repo": null,
-  "netlify_url": null,
+  "github_repo": "https://github.com/FaisalAwa/faisal3store-storefront",
+  "netlify_url": "https://faisal3store-storefront.netlify.app",
   "created_at": "2026-05-12T00:00:00Z",
-  "last_updated": "2026-05-12T12:00:00Z"
+  "last_updated": "2026-05-12T14:00:00Z"
 }
