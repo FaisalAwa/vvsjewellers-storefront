@@ -5,7 +5,7 @@ import Footer from 'components/layout/footer';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Waves MVMNT — Premium Activewear',
+  title: 'FAISAL STORE — Premium Activewear',
   description: 'Premium activewear designed for performance and style. Built for those who never stop moving.',
   openGraph: {
     type: 'website',

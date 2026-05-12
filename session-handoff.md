@@ -1,45 +1,34 @@
-# Session Handoff — Faisal2
+# Session Handoff — Faisal3rdStore
 
 ## Status
 - Session 1: ✅ COMPLETE
 - Session 2: NOT STARTED
 
 ## Pages Done
-- `/` — `app/page.tsx` → Hero, FeaturedProducts, Banner, Footer
-- `/collections/[handle]` — `app/collections/[handle]/page.tsx` → CollectionHeader, CollectionFilters, CollectionGrid
-- `/product/[handle]` — `app/product/[handle]/page.tsx` → Gallery, ProductDescription, RelatedProducts
-- `/cart` — `app/cart/page.tsx` → CartUI
+- home → `app/page.tsx` (Hero, FeaturedProducts, Banner, Footer)
+- collection → `app/collections/[handle]/page.tsx` (CollectionHeader, CollectionFilters, CollectionGrid, SortSelector)
+- product → `app/product/[handle]/page.tsx` (Gallery, ProductDescription, RelatedProducts)
+- cart → `app/cart/page.tsx` (CartUI with real Shopify cart context)
 
 ## Components Created
-- `components/home/Hero.tsx` — hero section with hero.jpg.png image
-- `components/home/FeaturedProducts.tsx` — wired to Shopify getProducts()
-- `components/home/Banner.tsx` — CTA banner
-- `components/collection/CollectionHeader.tsx` — fetches real title/description from Shopify
-- `components/collection/CollectionFilters.tsx` — client-side UI filters
-- `components/collection/CollectionGrid.tsx` — wired to getCollectionProducts() / getProducts()
-- `components/cart/CartUI.tsx` — wired to useCart() + boilerplate actions
-- `components/layout/navbar/index.tsx` — WAVES MVMNT brand nav + fallback links
-- `components/layout/footer.tsx` — simple branded footer
+- `components/home/Hero.tsx` — hero section with `/hero.jpg.png`
+- `components/home/FeaturedProducts.tsx` — async, uses `getProducts()` from lib/shopify
+- `components/home/Banner.tsx` — CTA banner to /collections/new
+- `components/collection/CollectionHeader.tsx` — dynamic title/description
+- `components/collection/CollectionFilters.tsx` — async, uses `getCollections()`, active state
+- `components/collection/CollectionGrid.tsx` — async, uses `getCollectionProducts()` / `getProducts()`
+- `components/collection/SortSelector.tsx` — client component, URL params
+- `components/cart/CartUI.tsx` — client component, uses `useCart()` + boilerplate actions
+- `components/layout/footer.tsx` — FAISAL STORE branding
+- `components/layout/navbar/index.tsx` — FAISAL STORE display name, collections dropdown
 
 ## TypeScript: ✅ Clean
-## Images: ✅ Verified (all using next/image, no raw img tags)
+## Images: ✅ Verified (hero.jpg.png in public/, product images via Shopify CDN)
 
-## Image Files (double-extension filenames in public/)
-- hero.jpg.png
-- featured-1.jpg.jpg
-- featured-2.jpg.png
-- featured-3.jpg.png
-- banner.jpg.png
-- collection-header.jpg.png
-- product-main.jpg.jpg
-
-## Shopify Wiring Status
-| Component | Status |
-|---|---|
-| FeaturedProducts | ✅ getProducts() |
-| CollectionGrid | ✅ getCollectionProducts() / getProducts() |
-| CartUI | ✅ useCart() + redirectToCheckout |
-| ProductPage | ✅ getProduct() (boilerplate) |
+## Branding
+- Display name: FAISAL STORE
+- No logo image (text-only navbar)
+- Colors: Primary #1A1A2E, Secondary #E94560, Accent #D4AF37
 
 ## Session 2 Start Commands
 ```
@@ -49,6 +38,6 @@ cd D:\files\waves-shopify-base && claude
 ```
 
 ## Notes
-- Shopify credentials still PENDING — swap real token before session 2
-- Navbar has hardcoded fallback links (Home, Shop) for when Shopify menu is unconfigured
-- Image files have double extensions (e.g. hero.jpg.png) — use exact filenames
+- Store handle: faisallstore3testing.myshopify.com
+- Shopify credentials still pending — add SHOPIFY_STOREFRONT_ACCESS_TOKEN in .env.local before wiring
+- All Shopify calls wrapped in try/catch — site renders gracefully without credentials

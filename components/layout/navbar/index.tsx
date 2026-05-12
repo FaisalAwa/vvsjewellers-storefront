@@ -38,7 +38,7 @@ export async function Navbar() {
         </Suspense>
       </div>
       <Link href="/" prefetch={true} className="font-heading text-[22px] font-bold tracking-widest text-brand-primary">
-        WAVES MVMNT
+        FAISAL STORE
       </Link>
       <ul className="hidden gap-8 text-sm md:flex md:items-center">
         {navLinks.map((item: Menu) => (
