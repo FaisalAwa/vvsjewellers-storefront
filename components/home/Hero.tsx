@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 export default function Hero() {
@@ -17,7 +18,16 @@ export default function Hero() {
           Shop Now
         </Link>
       </div>
-      <div className="w-[420px] h-[380px] bg-brand-accent rounded-xl flex-shrink-0" />
+      <div className="relative w-[420px] h-[380px] rounded-xl flex-shrink-0 overflow-hidden">
+        <Image
+          src="/hero.jpg.png"
+          alt="Premium activewear"
+          fill
+          className="object-cover"
+          sizes="420px"
+          priority
+        />
+      </div>
     </section>
   );
 }

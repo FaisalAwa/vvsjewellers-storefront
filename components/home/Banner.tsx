@@ -7,7 +7,7 @@ export default function Banner() {
         <h2 className="font-heading text-[36px] font-bold max-w-[480px] leading-tight">
           New Collection Dropping This Week
         </h2>
-        <p className="text-muted mt-3 text-base">Limited pieces. Built to move.</p>
+        <p className="text-gray-400 mt-3 text-base">Limited pieces. Built to move.</p>
       </div>
       <Link
         href="/collections/new"

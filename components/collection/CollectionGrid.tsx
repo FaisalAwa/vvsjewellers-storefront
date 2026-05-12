@@ -1,7 +1,9 @@
+import SortSelector from 'components/collection/SortSelector';
 import { getCollectionProducts, getProducts } from 'lib/shopify';
 import type { Product } from 'lib/shopify/types';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Suspense } from 'react';
 
 const SORT_MAP: Record<string, { sortKey: string; reverse: boolean }> = {
   'price-asc':  { sortKey: 'PRICE', reverse: false },
@@ -33,6 +35,9 @@ export default async function CollectionGrid({
     <div className="flex-1">
       <div className="flex justify-between items-center mb-7">
         <span className="text-sm text-muted">{products.length} products</span>
+        <Suspense fallback={null}>
+          <SortSelector current={sort} />
+        </Suspense>
       </div>
 
       {products.length === 0 ? (

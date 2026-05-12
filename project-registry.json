@@ -1,8 +1,8 @@
 {
-  "client": "Faisal",
-  "store_handle": "faisalawan-hvrrde67.myshopify.com",
+  "client": "Faisal2",
+  "store_handle": "https://faisal2ndstore.myshopify.com/",
   "shopify_api_version": "2024-07",
-  "shopify_pending": true,
+  "shopify_pending": false,
   "session1_complete": true,
   "session2_complete": false,
   "pages_expected": ["home", "collection", "product", "cart"],
@@ -10,10 +10,8 @@
   "pages_remaining": [],
   "typescript_clean": true,
   "images_verified": true,
-  "github_repo": "https://github.com/FaisalAwa/faisal-storefront",
-  "netlify_url": "https://faisal-storefront.netlify.app",
-  "netlify_site_id": "aea06511-6522-42b3-add3-1771eeb47d6f",
-  "netlify_status": "site_created_github_connect_pending",
-  "created_at": "2026-05-08T00:00:00Z",
-  "last_updated": "2026-05-09T00:00:00Z"
+  "github_repo": null,
+  "netlify_url": null,
+  "created_at": "2026-05-12T00:00:00Z",
+  "last_updated": "2026-05-12T12:00:00Z"
 }

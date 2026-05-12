@@ -1,50 +1,54 @@
-# Session Handoff — Faisal
+# Session Handoff — Faisal2
 
 ## Status
 - Session 1: ✅ COMPLETE
-- Session 2: ⏳ PARTIALLY COMPLETE — GitHub done, Netlify connect pending
-
-## What's Done in Session 2
-- ✅ `.env.local` updated with correct store domain: `faisalawan-hvrrde67.myshopify.com`
-- ✅ Local build verified: `pnpm build` passes clean (TypeScript OK, 9 pages)
-- ✅ GitHub repo created and code pushed: https://github.com/FaisalAwa/faisal-storefront
-- ✅ Netlify site created: https://faisal-storefront.netlify.app (ID: aea06511-6522-42b3-add3-1771eeb47d6f)
-- ✅ Netlify env vars set: `SHOPIFY_STORE_DOMAIN`, `SHOPIFY_STOREFRONT_ACCESS_TOKEN` (placeholder), `SHOPIFY_REVALIDATION_SECRET` (placeholder), `NEXT_PUBLIC_SITE_URL`
-- ⏳ GitHub → Netlify connection: needs 1 manual step in Netlify dashboard (blocked by Windows symlink restriction)
-
-## Manual Step Required
-Connect GitHub repo to Netlify so it builds on Linux:
-1. Go to: https://app.netlify.com/projects/faisal-storefront/settings/deploys
-2. Click "Link repository" → GitHub → `FaisalAwa/faisal-storefront`
-3. Set branch: `main`, build command: `pnpm run build`, publish dir: `.next`
-4. Click "Save" — Netlify will auto-deploy
-
-After deploy, update `SHOPIFY_STOREFRONT_ACCESS_TOKEN` in Netlify env vars with the real token.
+- Session 2: NOT STARTED
 
 ## Pages Done
-- home → `app/page.tsx` (Hero, FeaturedProducts, Banner components)
-- collection → `app/collections/[handle]/page.tsx` (CollectionHeader, CollectionFilters, CollectionGrid)
-- product → `app/product/[handle]/page.tsx` (Gallery, ProductDescription — boilerplate Shopify-wired)
-- cart → `app/cart/page.tsx` (CartUI)
+- `/` — `app/page.tsx` → Hero, FeaturedProducts, Banner, Footer
+- `/collections/[handle]` — `app/collections/[handle]/page.tsx` → CollectionHeader, CollectionFilters, CollectionGrid
+- `/product/[handle]` — `app/product/[handle]/page.tsx` → Gallery, ProductDescription, RelatedProducts
+- `/cart` — `app/cart/page.tsx` → CartUI
 
 ## Components Created
-- `components/home/Hero.tsx`
-- `components/home/FeaturedProducts.tsx`
-- `components/home/Banner.tsx`
-- `components/collection/CollectionHeader.tsx`
-- `components/collection/CollectionFilters.tsx`
-- `components/collection/CollectionGrid.tsx`
-- `components/cart/CartUI.tsx`
-- `components/layout/footer.tsx`
-
-## Design System
-- Tailwind v4 — colors defined in `app/globals.css` via `@theme`
-- Fonts: Inter (body) + Playfair Display (headings) via `next/font/google` in `app/layout.tsx`
+- `components/home/Hero.tsx` — hero section with hero.jpg.png image
+- `components/home/FeaturedProducts.tsx` — wired to Shopify getProducts()
+- `components/home/Banner.tsx` — CTA banner
+- `components/collection/CollectionHeader.tsx` — fetches real title/description from Shopify
+- `components/collection/CollectionFilters.tsx` — client-side UI filters
+- `components/collection/CollectionGrid.tsx` — wired to getCollectionProducts() / getProducts()
+- `components/cart/CartUI.tsx` — wired to useCart() + boilerplate actions
+- `components/layout/navbar/index.tsx` — WAVES MVMNT brand nav + fallback links
+- `components/layout/footer.tsx` — simple branded footer
 
 ## TypeScript: ✅ Clean
-## Images: ✅ Verified — no raw img tags, no broken public/ paths
+## Images: ✅ Verified (all using next/image, no raw img tags)
 
-## Next Session Commands
+## Image Files (double-extension filenames in public/)
+- hero.jpg.png
+- featured-1.jpg.jpg
+- featured-2.jpg.png
+- featured-3.jpg.png
+- banner.jpg.png
+- collection-header.jpg.png
+- product-main.jpg.jpg
+
+## Shopify Wiring Status
+| Component | Status |
+|---|---|
+| FeaturedProducts | ✅ getProducts() |
+| CollectionGrid | ✅ getCollectionProducts() / getProducts() |
+| CartUI | ✅ useCart() + redirectToCheckout |
+| ProductPage | ✅ getProduct() (boilerplate) |
+
+## Session 2 Start Commands
+```
 cd D:\files\waves-shopify-base && claude
-→ After Netlify deploy: update registry netlify_url and set session2_complete: true
-→ Add real Shopify token to Netlify env vars
+→ Read session-handoff.md
+→ Run /session2
+```
+
+## Notes
+- Shopify credentials still PENDING — swap real token before session 2
+- Navbar has hardcoded fallback links (Home, Shop) for when Shopify menu is unconfigured
+- Image files have double extensions (e.g. hero.jpg.png) — use exact filenames

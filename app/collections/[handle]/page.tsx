@@ -33,7 +33,7 @@ export default async function CollectionPage(props: {
     <>
       <CollectionHeader title={title} description={description} />
       <div className="flex gap-10 px-20 py-[60px]">
-        <CollectionFilters />
+        <CollectionFilters activeHandle={handle} />
         <CollectionGrid handle={handle} sort={sort} />
       </div>
       <Footer />

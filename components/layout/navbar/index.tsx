@@ -1,65 +1,87 @@
 import CartModal from "components/cart/modal";
-import LogoSquare from "components/logo-square";
-import { getMenu } from "lib/shopify";
-import { Menu } from "lib/shopify/types";
+import { getCollections, getMenu } from "lib/shopify";
+import { Collection, Menu } from "lib/shopify/types";
 import Link from "next/link";
 import { Suspense } from "react";
 import MobileMenu from "./mobile-menu";
 import Search, { SearchSkeleton } from "./search";
 
-const { SITE_NAME } = process.env;
+const FALLBACK_MENU: Menu[] = [
+  { title: 'Home', path: '/' },
+  { title: 'Shop', path: '/collections/all' },
+  { title: 'Cart', path: '/cart' },
+];
 
 export async function Navbar() {
   let menu: Menu[] = [];
+  let collections: Collection[] = [];
+
   try {
     menu = await getMenu("next-js-frontend-header-menu");
   } catch {
     menu = [];
   }
 
+  try {
+    collections = await getCollections();
+  } catch {
+    collections = [];
+  }
+
+  const navLinks = menu.length > 0 ? menu : FALLBACK_MENU;
+
   return (
-    <nav className="relative flex items-center justify-between p-4 lg:px-6">
+    <nav className="flex items-center justify-between px-20 py-6 border-b border-gray-100">
       <div className="block flex-none md:hidden">
         <Suspense fallback={null}>
-          <MobileMenu menu={menu} />
+          <MobileMenu menu={navLinks} />
         </Suspense>
       </div>
-      <div className="flex w-full items-center">
-        <div className="flex w-full md:w-1/3">
-          <Link
-            href="/"
-            prefetch={true}
-            className="mr-2 flex w-full items-center justify-center md:w-auto lg:mr-6"
-          >
-            <LogoSquare />
-            <div className="ml-2 flex-none text-sm font-medium uppercase md:hidden lg:block">
-              {SITE_NAME}
-            </div>
-          </Link>
-          {menu.length ? (
-            <ul className="hidden gap-6 text-sm md:flex md:items-center">
-              {menu.map((item: Menu) => (
-                <li key={item.title}>
+      <Link href="/" prefetch={true} className="font-heading text-[22px] font-bold tracking-widest text-brand-primary">
+        WAVES MVMNT
+      </Link>
+      <ul className="hidden gap-8 text-sm md:flex md:items-center">
+        {navLinks.map((item: Menu) => (
+          <li key={item.title}>
+            <Link
+              href={item.path}
+              prefetch={true}
+              className="text-brand-primary hover:text-brand-secondary transition-colors"
+            >
+              {item.title}
+            </Link>
+          </li>
+        ))}
+        {collections.length > 0 && (
+          <li className="relative group">
+            <span className="text-brand-primary hover:text-brand-secondary transition-colors cursor-pointer">
+              Collections ▾
+            </span>
+            <ul className="absolute left-0 top-full mt-2 w-48 bg-white border border-gray-100 rounded-lg shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
+              <li>
+                <Link href="/collections/all" className="block px-4 py-2 text-sm text-brand-primary hover:bg-surface hover:text-brand-secondary">
+                  All Products
+                </Link>
+              </li>
+              {collections.filter(c => c.handle !== 'all').map((col) => (
+                <li key={col.handle}>
                   <Link
-                    href={item.path}
-                    prefetch={true}
-                    className="text-neutral-500 underline-offset-4 hover:text-black hover:underline dark:text-neutral-400 dark:hover:text-neutral-300"
+                    href={`/collections/${col.handle}`}
+                    className="block px-4 py-2 text-sm text-brand-primary hover:bg-surface hover:text-brand-secondary"
                   >
-                    {item.title}
+                    {col.title}
                   </Link>
                 </li>
               ))}
             </ul>
-          ) : null}
-        </div>
-        <div className="hidden justify-center md:flex md:w-1/3">
-          <Suspense fallback={<SearchSkeleton />}>
-            <Search />
-          </Suspense>
-        </div>
-        <div className="flex justify-end md:w-1/3">
-          <CartModal />
-        </div>
+          </li>
+        )}
+      </ul>
+      <div className="flex items-center gap-4">
+        <Suspense fallback={<SearchSkeleton />}>
+          <Search />
+        </Suspense>
+        <CartModal />
       </div>
     </nav>
   );
