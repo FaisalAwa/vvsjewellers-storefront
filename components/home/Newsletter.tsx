@@ -1,14 +1,14 @@
 export default function Newsletter() {
   return (
-    <section className="bg-brand-dark py-[80px]">
-      <div className="max-w-[600px] mx-auto px-10 text-center">
-        <h2 className="font-heading font-extrabold text-[40px] text-white mb-4">
+    <section className="bg-brand-dark py-12 md:py-[80px]">
+      <div className="max-w-[600px] mx-auto px-5 md:px-10 text-center">
+        <h2 className="font-heading font-extrabold text-[30px] md:text-[40px] text-white mb-4">
           Get £10 off your first order
         </h2>
-        <p className="font-body text-[16px] text-white/60 mb-8 leading-[1.6]">
+        <p className="font-body text-[15px] md:text-[16px] text-white/60 mb-8 leading-[1.6]">
           Join 12,000+ subscribers. Wellness tips, recipes, and exclusive offers — straight to your inbox.
         </p>
-        <form className="flex gap-3 mb-4">
+        <form className="flex flex-col sm:flex-row gap-3 mb-4">
           <input
             type="email"
             placeholder="Enter your email address"

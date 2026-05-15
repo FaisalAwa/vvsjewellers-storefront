@@ -32,7 +32,7 @@ export async function Navbar() {
   const navLinks = menu.length > 0 ? menu : FALLBACK_MENU;
 
   return (
-    <nav className="flex items-center justify-between px-10 h-[72px] border-b border-[#e8e8e8] bg-white sticky top-0 z-50">
+    <nav className="flex items-center justify-between px-4 md:px-10 h-[64px] md:h-[72px] border-b border-[#e8e8e8] bg-white sticky top-0 z-50">
       <div className="block flex-none md:hidden">
         <Suspense fallback={null}>
           <MobileMenu menu={navLinks} />

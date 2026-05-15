@@ -23,12 +23,12 @@ const FEATURES = [
 
 export default function PureSource() {
   return (
-    <section className="bg-[#f5f2ec] py-[80px]">
-      <div className="max-w-[800px] mx-auto px-10">
-        <h2 className="font-heading font-bold text-[48px] text-center mb-2">
+    <section className="bg-[#f5f2ec] py-12 md:py-[80px]">
+      <div className="max-w-[800px] mx-auto px-5 md:px-10">
+        <h2 className="font-heading font-bold text-[32px] md:text-[48px] text-center mb-2">
           Pure Source.
         </h2>
-        <h2 className="font-accent font-bold italic text-[48px] text-brand-primary text-center mb-14">
+        <h2 className="font-accent font-bold italic text-[32px] md:text-[48px] text-brand-primary text-center mb-10 md:mb-14">
           Proven Tradition.
         </h2>
         <div className="flex flex-col gap-8">

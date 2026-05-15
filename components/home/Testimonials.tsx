@@ -9,20 +9,20 @@ const REVIEWS = [
 
 export default function Testimonials() {
   return (
-    <section className="bg-brand-primary py-[80px]">
-      <div className="max-w-[1280px] mx-auto px-10">
+    <section className="bg-brand-primary py-12 md:py-[80px]">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
         <div className="text-center mb-4">
-          <h2 className="font-heading font-bold text-[48px] text-white mb-4">
+          <h2 className="font-heading font-bold text-[32px] md:text-[48px] text-white mb-4">
             Don&apos;t take our{' '}
             <em className="font-accent italic font-bold">word for it.</em>
           </h2>
-          <div className="flex items-center justify-center gap-3 mb-12">
+          <div className="flex flex-wrap items-center justify-center gap-3 mb-10 md:mb-12">
             <span className="text-[#f4a81d]">★★★★★</span>
-            <span className="font-body text-[16px] font-semibold text-white">Excellent</span>
-            <span className="font-body text-[16px] text-white/70">2,400+ reviews on Trustpilot</span>
+            <span className="font-body text-[15px] md:text-[16px] font-semibold text-white">Excellent</span>
+            <span className="font-body text-[15px] md:text-[16px] text-white/70">2,400+ reviews on Trustpilot</span>
           </div>
         </div>
-        <div className="grid grid-cols-3 gap-5 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
           {REVIEWS.map((review) => (
             <div key={review.name} className="bg-white rounded-2xl p-6">
               <div className="flex items-center gap-3 mb-4">

@@ -28,10 +28,10 @@ const PAYMENTS = ['VISA', 'MC', 'AMEX', 'Apple Pay', 'G Pay', 'Klarna'];
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-primary border-t border-white/15 pt-16 pb-8">
-      <div className="max-w-[1280px] mx-auto px-10">
-        <div className="grid grid-cols-[2fr_1fr_1fr_1fr] gap-12 mb-14">
-          <div>
+    <footer className="bg-brand-primary border-t border-white/15 pt-12 md:pt-16 pb-8">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+        <div className="grid grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr] gap-8 md:gap-12 mb-10 md:mb-14">
+          <div className="col-span-2 md:col-span-1">
             <Link href="/" className="font-accent font-bold text-[24px] text-white block mb-4">
               H&amp; HOLISTICS
             </Link>

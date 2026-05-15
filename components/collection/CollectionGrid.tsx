@@ -43,7 +43,7 @@ export default async function CollectionGrid({
       {products.length === 0 ? (
         <p className="font-body text-[#888] py-10">No products found in this collection.</p>
       ) : (
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
           {products.map((product) => (
             <Link
               key={product.handle}

@@ -82,9 +82,9 @@ export default async function ProductPage(props: {
       />
 
       {/* Product Hero */}
-      <section className="bg-white py-14">
-        <div className="max-w-[1280px] mx-auto px-10">
-          <div className="grid grid-cols-2 gap-16 items-start">
+      <section className="bg-white py-10 md:py-14">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-start">
             <Suspense fallback={<div className="w-full aspect-square bg-[#f8f7f5] rounded-2xl" />}>
               <Gallery
                 images={product.images.slice(0, 5).map((image: Image) => ({
@@ -111,8 +111,8 @@ export default async function ProductPage(props: {
       </div>
 
       {/* Related Products */}
-      <div className="bg-white py-16">
-        <div className="max-w-[1280px] mx-auto px-10">
+      <div className="bg-white py-10 md:py-16">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
           <RelatedProducts id={product.id} />
         </div>
       </div>
@@ -133,7 +133,7 @@ async function RelatedProducts({ id }: { id: string }) {
   return (
     <>
       <h2 className="font-heading font-bold text-[32px] mb-8">You Might Also Like</h2>
-      <ul className="grid grid-cols-4 gap-6">
+      <ul className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
         {relatedProducts.slice(0, 4).map((product) => (
           <li key={product.handle} className="aspect-square">
             <Link

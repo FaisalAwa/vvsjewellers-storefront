@@ -38,9 +38,9 @@ const EXPERTS = [
 
 export default function ExpertSection() {
   return (
-    <section className="bg-[#f8f7f5] py-[80px] overflow-hidden">
-      <div className="max-w-[1280px] mx-auto px-10">
-        <h2 className="font-heading font-bold text-[48px] text-center mb-12 max-w-[600px] mx-auto">
+    <section className="bg-[#f8f7f5] py-12 md:py-[80px] overflow-hidden">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+        <h2 className="font-heading font-bold text-[28px] md:text-[48px] text-center mb-10 md:mb-12 max-w-[600px] mx-auto">
           Recommended by top{' '}
           <em className="font-accent italic font-bold text-brand-primary">performers &amp; nutrition experts</em>
         </h2>

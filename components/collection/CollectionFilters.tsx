@@ -11,11 +11,12 @@ export default async function CollectionFilters({ activeHandle }: { activeHandle
   }
 
   return (
-    <aside className="w-[220px] flex-shrink-0">
+    <aside className="w-full md:w-[220px] md:flex-shrink-0">
+
       <h3 className="font-heading font-bold text-[12px] tracking-[0.15em] uppercase text-[#888] mb-4">
         Collections
       </h3>
-      <ul className="space-y-1">
+      <ul className="flex flex-wrap gap-2 md:flex-col md:gap-0 md:space-y-1">
         <li>
           <Link
             href="/collections/all"

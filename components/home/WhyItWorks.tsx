@@ -2,13 +2,13 @@ import Image from 'next/image';
 
 export default function WhyItWorks() {
   return (
-    <section className="bg-white py-[80px]">
-      <div className="max-w-[1280px] mx-auto px-10">
-        <h2 className="font-heading font-bold text-[48px] text-center mb-12">
+    <section className="bg-white py-12 md:py-[80px]">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+        <h2 className="font-heading font-bold text-[32px] md:text-[48px] text-center mb-10 md:mb-12">
           Why it{' '}
           <em className="font-accent italic font-bold text-brand-primary not-italic">works</em>
         </h2>
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           {/* Card 1: 92 minerals */}
           <div className="bg-[#f0ede8] rounded-2xl p-8 overflow-hidden">
             <span className="bg-badge-bg text-badge-text font-body font-semibold text-[13px] rounded-[100px] px-3 py-1 inline-block mb-4">
@@ -70,7 +70,7 @@ export default function WhyItWorks() {
             </p>
           </div>
           {/* Card 5: Wildcrafted (spans 2 cols) */}
-          <div className="bg-brand-primary rounded-2xl p-8 col-span-2">
+          <div className="bg-brand-primary rounded-2xl p-8 sm:col-span-2 md:col-span-2">
             <div className="text-[32px] mb-3">🌊</div>
             <h3 className="font-heading font-bold text-[22px] mb-3 text-white">
               Wildcrafted ingredients, responsibly sourced
