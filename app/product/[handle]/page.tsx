@@ -1,4 +1,7 @@
 import { GridTileImage } from "components/grid/tile";
+import FAQAccordion from "components/home/FAQAccordion";
+import Newsletter from "components/home/Newsletter";
+import Testimonials from "components/home/Testimonials";
 import Footer from "components/layout/footer";
 import { Gallery } from "components/product/gallery";
 import { ProductDescription } from "components/product/product-description";
@@ -27,25 +30,22 @@ export async function generateMetadata(props: {
     robots: {
       index: indexable,
       follow: indexable,
-      googleBot: {
-        index: indexable,
-        follow: indexable,
-      },
+      googleBot: { index: indexable, follow: indexable },
     },
-    openGraph: url
-      ? {
-          images: [
-            {
-              url,
-              width,
-              height,
-              alt,
-            },
-          ],
-        }
-      : null,
+    openGraph: url ? { images: [{ url, width, height, alt }] } : null,
   };
 }
+
+const TICKER_ITEMS = [
+  '✦ 92 ESSENTIAL MINERALS',
+  '✦ WILDCRAFTED FROM ST. LUCIA',
+  '✦ CERTIFIED ORGANIC',
+  '✦ SUPPORTS SKIN VITALITY',
+  '✦ SUSTAINED NATURAL ENERGY',
+  '✦ GUT HEALTH SUPPORT',
+  '✦ THYROID SUPPORT',
+  '✦ HORMONE BALANCE',
+];
 
 export default async function ProductPage(props: {
   params: Promise<{ handle: string }>;
@@ -72,38 +72,54 @@ export default async function ProductPage(props: {
     },
   };
 
+  const tickerText = TICKER_ITEMS.join('    ') + '    ';
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(productJsonLd),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
-      <section className="flex gap-20 px-20 py-20 items-start">
-        <div className="flex-1">
-          <Suspense
-            fallback={
-              <div className="w-full h-[480px] bg-surface rounded-xl" />
-            }
-          >
-            <Gallery
-              images={product.images.slice(0, 5).map((image: Image) => ({
-                src: image.url,
-                altText: image.altText,
-              }))}
-            />
-          </Suspense>
-        </div>
-        <div className="flex-1 pt-3">
-          <Suspense fallback={null}>
-            <ProductDescription product={product} />
-          </Suspense>
+
+      {/* Product Hero */}
+      <section className="bg-white py-14">
+        <div className="max-w-[1280px] mx-auto px-10">
+          <div className="grid grid-cols-2 gap-16 items-start">
+            <Suspense fallback={<div className="w-full aspect-square bg-[#f8f7f5] rounded-2xl" />}>
+              <Gallery
+                images={product.images.slice(0, 5).map((image: Image) => ({
+                  src: image.url,
+                  altText: image.altText,
+                }))}
+              />
+            </Suspense>
+            <div className="pt-2">
+              <Suspense fallback={null}>
+                <ProductDescription product={product} />
+              </Suspense>
+            </div>
+          </div>
         </div>
       </section>
-      <div className="px-20">
-        <RelatedProducts id={product.id} />
+
+      {/* Scrolling Ticker */}
+      <div className="bg-brand-dark py-[14px] overflow-hidden">
+        <div className="marquee-track font-body text-[13px] font-medium text-white" style={{ letterSpacing: '0.06em' }}>
+          {tickerText}
+          {tickerText}
+        </div>
       </div>
+
+      {/* Related Products */}
+      <div className="bg-white py-16">
+        <div className="max-w-[1280px] mx-auto px-10">
+          <RelatedProducts id={product.id} />
+        </div>
+      </div>
+
+      <Testimonials />
+      <FAQAccordion />
+      <Newsletter />
       <Footer />
     </>
   );
@@ -115,16 +131,13 @@ async function RelatedProducts({ id }: { id: string }) {
   if (!relatedProducts.length) return null;
 
   return (
-    <div className="py-8">
-      <h2 className="mb-4 text-2xl font-bold">Related Products</h2>
-      <ul className="flex w-full gap-4 overflow-x-auto pt-1">
-        {relatedProducts.map((product) => (
-          <li
-            key={product.handle}
-            className="aspect-square w-full flex-none min-[475px]:w-1/2 sm:w-1/3 md:w-1/4 lg:w-1/5"
-          >
+    <>
+      <h2 className="font-heading font-bold text-[32px] mb-8">You Might Also Like</h2>
+      <ul className="grid grid-cols-4 gap-6">
+        {relatedProducts.slice(0, 4).map((product) => (
+          <li key={product.handle} className="aspect-square">
             <Link
-              className="relative h-full w-full"
+              className="relative h-full w-full block bg-[#f8f7f5] group rounded-xl overflow-hidden"
               href={`/product/${product.handle}`}
               prefetch={true}
             >
@@ -137,12 +150,12 @@ async function RelatedProducts({ id }: { id: string }) {
                 }}
                 src={product.featuredImage?.url}
                 fill
-                sizes="(min-width: 1024px) 20vw, (min-width: 768px) 25vw, (min-width: 640px) 33vw, (min-width: 475px) 50vw, 100vw"
+                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
               />
             </Link>
           </li>
         ))}
       </ul>
-    </div>
+    </>
   );
 }

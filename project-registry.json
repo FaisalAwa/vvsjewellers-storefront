@@ -1,17 +1,18 @@
 {
-  "client": "Faisal3rdStore",
+  "client": "HealthAndHolistics",
   "store_handle": "faisallstore3testing.myshopify.com",
   "shopify_api_version": "2024-07",
   "shopify_pending": false,
   "session1_complete": true,
-  "session2_complete": true,
-  "pages_expected": ["home", "collection", "product", "cart"],
-  "pages_done": ["home", "collection", "product", "cart"],
+  "session2_complete": false,
+  "pages_expected": ["home", "product", "collection"],
+  "pages_done": ["home", "product", "collection"],
   "pages_remaining": [],
   "typescript_clean": true,
   "images_verified": true,
-  "github_repo": "https://github.com/FaisalAwa/faisal3store-storefront",
-  "netlify_url": "https://faisal3store-storefront.netlify.app",
-  "created_at": "2026-05-12T00:00:00Z",
-  "last_updated": "2026-05-12T14:00:00Z"
+  "github_repo": null,
+  "netlify_url": null,
+  "figma_url": "https://www.figma.com/design/p7X4dA2nfORktKlFcrjw08/Health-and-Holistics--Copy-?node-id=2017-717",
+  "created_at": "2026-05-15T00:00:00Z",
+  "last_updated": "2026-05-15T14:00:00Z"
 }

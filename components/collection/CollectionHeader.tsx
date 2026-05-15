@@ -5,9 +5,15 @@ interface CollectionHeaderProps {
 
 export default function CollectionHeader({ title, description }: CollectionHeaderProps) {
   return (
-    <div className="bg-brand-primary text-white px-20 py-[60px]">
-      <h1 className="font-heading text-[42px] font-bold">{title}</h1>
-      <p className="text-muted mt-3 text-base">{description}</p>
+    <div className="bg-[#f8f7f5] border-b border-[#e8e8e8] px-10 py-16 text-center">
+      <h1 className="font-heading font-bold text-[56px] text-[#0d0d0d] leading-[1.1] mb-3">
+        {title}
+      </h1>
+      {description && (
+        <p className="font-body text-[16px] text-[#555] leading-[1.6] max-w-[500px] mx-auto">
+          {description}
+        </p>
+      )}
     </div>
   );
 }

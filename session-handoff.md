@@ -1,49 +1,65 @@
-# Session Handoff — Faisal3rdStore
+# Session Handoff — HealthAndHolistics
 
 ## Status
 - Session 1: ✅ COMPLETE
-- Session 2: ✅ COMPLETE (pending GitHub→Netlify repo link)
+- Session 2: NOT STARTED
+
+## Client Details
+- Store: faisallstore3testing.myshopify.com
+- Display Name: H& HOLISTICS
+- Shopify Token: ✅ Set in .env.local
 
 ## Pages Done
-- home → `app/page.tsx` (Hero, FeaturedProducts, Banner, Footer)
-- collection → `app/collections/[handle]/page.tsx` (CollectionHeader, CollectionFilters, CollectionGrid, SortSelector)
-- product → `app/product/[handle]/page.tsx` (Gallery, ProductDescription, RelatedProducts)
-- cart → `app/cart/page.tsx` (CartUI with real Shopify cart context)
+| Page | Route | Components |
+|---|---|---|
+| Home | / | AnnounceBar, HeroSection, WhyItWorks, FeaturedProducts, DragonsDen, Testimonials, PureSource, ExpertSection, FAQAccordion, Newsletter, Sustainability, Footer |
+| Product | /product/[handle] | Gallery, ProductDescription, Testimonials, FAQAccordion, Newsletter, Footer |
+| Collection | /collections/[handle] | CollectionHeader, CollectionFilters, CollectionGrid, SortSelector, Footer |
 
-## Components Created
-- `components/home/Hero.tsx` — hero section with `/hero.jpg.png`
-- `components/home/FeaturedProducts.tsx` — async, uses `getProducts()` from lib/shopify
-- `components/home/Banner.tsx` — CTA banner to /collections/new
-- `components/collection/CollectionHeader.tsx` — dynamic title/description
-- `components/collection/CollectionFilters.tsx` — async, uses `getCollections()`, active state
-- `components/collection/CollectionGrid.tsx` — async, uses `getCollectionProducts()` / `getProducts()`
-- `components/collection/SortSelector.tsx` — client component, URL params
-- `components/cart/CartUI.tsx` — client component, uses `useCart()` + boilerplate actions
-- `components/layout/footer.tsx` — FAISAL STORE branding
-- `components/layout/navbar/index.tsx` — FAISAL STORE display name, collections dropdown
+## Components Created/Updated
+- `components/home/AnnounceBar.tsx` — scrolling ticker, dark bg
+- `components/home/HeroSection.tsx` — 2-col hero with product-full-spectrum.png
+- `components/home/WhyItWorks.tsx` — bento grid 5-card layout
+- `components/home/FeaturedProducts.tsx` — live Shopify products
+- `components/home/DragonsDen.tsx` — dark section with dragons-den.jpg
+- `components/home/Testimonials.tsx` — 6-card teal bg section
+- `components/home/PureSource.tsx` — cream bg feature rows
+- `components/home/ExpertSection.tsx` — horizontal scroll expert cards
+- `components/home/FAQAccordion.tsx` — client accordion (home + product pages)
+- `components/home/Newsletter.tsx` — dark email signup
+- `components/home/Sustainability.tsx` — teal 3-card section (NEW)
+- `components/layout/navbar/index.tsx` — white navbar, Playfair Display logo
+- `components/layout/footer.tsx` — teal footer
+- `components/cart/open-cart.tsx` — teal cart icon
+- `components/collection/CollectionHeader.tsx` — cream header
+- `components/collection/CollectionFilters.tsx` — real Shopify collections sidebar
+- `components/collection/CollectionGrid.tsx` — H&H styled product grid
+- `components/collection/SortSelector.tsx` — light theme sort dropdown
+
+## Brand Colors
+- Primary Teal: #047170
+- Dark BG: #0d0d0d
+- Dark Green: #1c5c3a
+- Cream: #f5f2ec
+- Badge: #ebf5ef / #1c5c3a
+
+## Fonts
+- Manrope (headings / font-heading)
+- DM Sans (body / font-body)
+- Playfair Display (accent / font-accent)
+- Barlow Condensed (display / font-display)
 
 ## TypeScript: ✅ Clean
-## Images: ✅ Verified (hero.jpg.png in public/, product images via Shopify CDN)
+## Images: ✅ Verified (all 6 images confirmed in /public)
+## Shopify Token: ✅ Set
 
-## Branding
-- Display name: FAISAL STORE
-- No logo image (text-only navbar)
-- Colors: Primary #1A1A2E, Secondary #E94560, Accent #D4AF37
-
-## Deployment
-- GitHub: https://github.com/FaisalAwa/faisal3store-storefront
-- Netlify site: https://faisal3store-storefront.netlify.app
-- Git remote: `faisal3store`
-- All 4 env vars set on Netlify (SHOPIFY_STORE_DOMAIN, SHOPIFY_STOREFRONT_ACCESS_TOKEN, SHOPIFY_REVALIDATION_SECRET, NEXT_PUBLIC_SITE_URL)
-
-## PENDING — Manual GitHub→Netlify link
-1. Go to: https://app.netlify.com/projects/faisal3store-storefront
-2. Site configuration → Build & deploy → Continuous deployment
-3. Click **Link repository** → GitHub → select `FaisalAwa/faisal3store-storefront`
-4. Build command: `pnpm run build` | Publish dir: `.next`
-5. Save → auto-deploy triggers
+## Session 2 Start Commands
+cd D:\files\waves-shopify-base && claude
+→ Read session-handoff.md
+→ Run /session2
 
 ## Notes
-- Store handle: faisallstore3testing.myshopify.com
-- Token: already set in Netlify env vars (from .env.local)
-- All Shopify calls wrapped in try/catch — site renders gracefully without credentials
+- No logo file — navbar uses "H& HOLISTICS" text in Playfair Display
+- Product route is /product/[handle] (boilerplate convention, not /products/)
+- Sustainability is a new component added beyond the original HTML
+- FAQAccordion is reused on both home and product pages

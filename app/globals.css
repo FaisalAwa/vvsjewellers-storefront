@@ -1,13 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-primary: #1A1A2E;
-  --color-brand-secondary: #E94560;
-  --color-brand-accent: #D4AF37;
-  --color-surface: #F8F9FA;
-  --color-muted: #6C757D;
-  --font-heading: var(--font-playfair), 'Playfair Display', serif;
-  --font-body: var(--font-inter), 'Inter', sans-serif;
+  --color-brand-primary: #047170;
+  --color-brand-dark-green: #1c5c3a;
+  --color-brand-dark: #0d0d0d;
+  --color-brand-cream: #f5f2ec;
+  --color-badge-bg: #ebf5ef;
+  --color-badge-text: #1c5c3a;
+  --color-star: #f4a81d;
+
+  --font-heading: var(--font-manrope), 'Manrope', sans-serif;
+  --font-body: var(--font-dm-sans), 'DM Sans', sans-serif;
+  --font-accent: var(--font-playfair), 'Playfair Display', serif;
+  --font-display: var(--font-barlow), 'Barlow Condensed', sans-serif;
 }
 
 @plugin "@tailwindcss/container-queries";
@@ -21,11 +26,10 @@
   ::file-selector-button {
     border-color: var(--color-gray-200, currentColor);
   }
-}
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+  body {
+    background-color: #ffffff;
+    color: #0d0d0d;
   }
 }
 
@@ -38,5 +42,16 @@
 a,
 input,
 button {
-  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-50 dark:focus-visible:ring-neutral-600 dark:focus-visible:ring-offset-neutral-900;
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#047170] focus-visible:ring-offset-2;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 30s linear infinite;
 }
