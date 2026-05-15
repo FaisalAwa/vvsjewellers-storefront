@@ -15,16 +15,16 @@ export default async function FeaturedProducts() {
   const featured = products.slice(0, 3);
 
   return (
-    <section className="bg-white py-[80px]">
-      <div className="max-w-[1280px] mx-auto px-10">
-        <h2 className="font-heading font-bold text-[48px] text-center mb-12">Our Sea Moss Range</h2>
+    <section className="bg-white py-12 md:py-[80px]">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+        <h2 className="font-heading font-bold text-[32px] md:text-[48px] text-center mb-10 md:mb-12">Our Sea Moss Range</h2>
 
         {featured.length === 0 ? (
           <p className="text-center font-body text-[#888] py-10">
             Products loading — connect Shopify to see items.
           </p>
         ) : (
-          <div className="grid grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
             {featured.map((product) => (
               <Link
                 key={product.handle}

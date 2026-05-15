@@ -33,19 +33,19 @@ export default function FAQAccordion() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="bg-white py-[80px]">
-      <div className="max-w-[800px] mx-auto px-10">
+    <section className="bg-white py-12 md:py-[80px]">
+      <div className="max-w-[800px] mx-auto px-5 md:px-10">
         <p className="font-body text-[16px] font-semibold text-[#4a8c5c] tracking-[0.05em] text-center mb-2">
           Got questions?
         </p>
-        <h2 className="font-display font-black text-[72px] uppercase text-center mb-14 leading-none">
+        <h2 className="font-display font-black text-[48px] md:text-[72px] uppercase text-center mb-10 md:mb-14 leading-none">
           FAQS
         </h2>
         <div>
           {FAQS.map((faq, i) => (
             <div key={i} className="border-b border-[#e0e0e0] py-5">
               <button
-                className="w-full flex justify-between items-center text-left font-body font-semibold text-[18px] text-[#0d0d0d] cursor-pointer"
+                className="w-full flex justify-between items-center text-left font-body font-semibold text-[16px] md:text-[18px] text-[#0d0d0d] cursor-pointer"
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
                 aria-expanded={openIndex === i}
               >
