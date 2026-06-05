@@ -1,18 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-primary: #047170;
-  --color-brand-dark-green: #1c5c3a;
-  --color-brand-dark: #0d0d0d;
-  --color-brand-cream: #f5f2ec;
-  --color-badge-bg: #ebf5ef;
-  --color-badge-text: #1c5c3a;
-  --color-star: #f4a81d;
+  --color-brand-primary: #9E8864;
+  --color-brand-secondary: #9E8864;
+  --color-brand-dark: #0A0A0A;
+  --color-brand-bg-secondary: #111111;
+  --color-brand-bg-tertiary: #141414;
+  --color-brand-border: #2A2A2A;
+  --color-brand-card: #111827;
+  --color-brand-muted: #9CA3AF;
+  --color-brand-faint: #6B7280;
+  --color-star: #9E8864;
 
-  --font-heading: var(--font-manrope), 'Manrope', sans-serif;
-  --font-body: var(--font-dm-sans), 'DM Sans', sans-serif;
-  --font-accent: var(--font-playfair), 'Playfair Display', serif;
-  --font-display: var(--font-barlow), 'Barlow Condensed', sans-serif;
+  --font-heading: var(--font-bebas), 'Bebas Neue', sans-serif;
+  --font-sub: var(--font-montserrat), 'Montserrat', sans-serif;
+  --font-body: var(--font-worksans), 'Work Sans', sans-serif;
 }
 
 @plugin "@tailwindcss/container-queries";
@@ -24,12 +26,12 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: var(--color-brand-border, currentColor);
   }
 
   body {
-    background-color: #ffffff;
-    color: #0d0d0d;
+    background-color: #0A0A0A;
+    color: #FFFFFF;
   }
 }
 
@@ -42,16 +44,5 @@
 a,
 input,
 button {
-  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#047170] focus-visible:ring-offset-2;
-}
-
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.marquee-track {
-  display: inline-block;
-  white-space: nowrap;
-  animation: marquee 30s linear infinite;
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#9E8864] focus-visible:ring-offset-2;
 }

@@ -34,48 +34,44 @@ export default async function CollectionGrid({
   return (
     <div className="flex-1">
       <div className="flex justify-between items-center mb-7">
-        <span className="font-body text-[14px] text-[#888]">{products.length} products</span>
+        <span className="font-body text-[13px] text-[#9A9A9A]">{products.length} products</span>
         <Suspense fallback={null}>
           <SortSelector current={sort} />
         </Suspense>
       </div>
 
       {products.length === 0 ? (
-        <p className="font-body text-[#888] py-10">No products found in this collection.</p>
+        <p className="font-body text-[#9A9A9A] py-10">No products found in this collection.</p>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {products.map((product) => (
             <Link
               key={product.handle}
               href={`/product/${product.handle}`}
-              className="bg-white rounded-2xl border border-[#f0f0f0] overflow-hidden group hover:shadow-md transition-shadow"
+              className="bg-[#141414] border border-[#2A2A2A] overflow-hidden group hover:border-brand-primary transition-colors"
             >
-              <div className="relative aspect-square bg-[#f8f7f5] overflow-hidden p-6">
+              <div className="relative aspect-square bg-[#0f0f0f] overflow-hidden">
                 {product.featuredImage ? (
                   <Image
                     src={product.featuredImage.url}
                     alt={product.featuredImage.altText || product.title}
                     fill
-                    className="object-contain group-hover:scale-105 transition-transform duration-300 p-4"
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover group-hover:scale-104 transition-transform duration-400"
+                    sizes="(max-width: 768px) 50vw, 33vw"
                   />
                 ) : (
-                  <div className="h-full w-full bg-[#f0ede8] rounded-xl" />
+                  <div className="h-full w-full bg-[#1A1A1A]" />
                 )}
                 {!product.availableForSale && (
-                  <span className="absolute top-3 left-3 bg-[#888] text-white font-body text-[11px] font-semibold rounded-[100px] px-3 py-1">
+                  <span className="absolute top-3 left-3 bg-[#1A1A1A] border border-[#2A2A2A] text-white font-heading text-[9px] font-bold uppercase tracking-[1px] px-2 py-1">
                     Sold Out
                   </span>
                 )}
               </div>
-              <div className="p-5">
-                <h3 className="font-heading font-bold text-[16px] text-[#0d0d0d] mb-1">{product.title}</h3>
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="text-[#f4a81d] text-[12px]">★★★★★</span>
-                  <span className="font-body text-[12px] text-[#888]">(2,400+)</span>
-                </div>
-                <p className="font-heading font-bold text-[18px] text-[#0d0d0d]">
-                  {new Intl.NumberFormat('en-GB', {
+              <div className="p-4">
+                <h3 className="font-heading font-bold text-[13px] text-white uppercase mb-1">{product.title}</h3>
+                <p className="font-heading font-bold text-[15px] text-brand-primary">
+                  {new Intl.NumberFormat('en-US', {
                     style: 'currency',
                     currency: product.priceRange.minVariantPrice.currencyCode,
                   }).format(Number(product.priceRange.minVariantPrice.amount))}

@@ -1,36 +1,32 @@
 import { CartProvider } from "components/cart/cart-context";
 import { Navbar } from "components/layout/navbar";
 import { WelcomeToast } from "components/welcome-toast";
-import { Barlow_Condensed, DM_Sans, Manrope, Playfair_Display } from "next/font/google";
+import { Bebas_Neue, Montserrat, Work_Sans } from "next/font/google";
 import { getCart } from "lib/shopify";
 import { ReactNode } from "react";
 import { Toaster } from "sonner";
 import "./globals.css";
 import { baseUrl } from "lib/utils";
 
-const manrope = Manrope({
+const bebasNeue = Bebas_Neue({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-bebas",
+  weight: ["400"],
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-montserrat",
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
-const playfair = Playfair_Display({
+const workSans = Work_Sans({
   subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
+  variable: "--font-worksans",
+  weight: ["300", "400", "600"],
   style: ["normal", "italic"],
-});
-
-const barlow = Barlow_Condensed({
-  subsets: ["latin"],
-  variable: "--font-barlow",
-  weight: ["900"],
   display: "swap",
 });
 
@@ -56,8 +52,8 @@ export default async function RootLayout({
   const cart = getCart();
 
   return (
-    <html lang="en" className={`${manrope.variable} ${dmSans.variable} ${playfair.variable} ${barlow.variable}`}>
-      <body className="bg-white text-[#0d0d0d] font-body">
+    <html lang="en" className={`${bebasNeue.variable} ${montserrat.variable} ${workSans.variable}`}>
+      <body className="bg-brand-dark text-white font-body">
         <CartProvider cartPromise={cart}>
           <Navbar />
           <main>

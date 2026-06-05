@@ -1,4 +1,3 @@
-import Price from 'components/price';
 import { getProducts } from 'lib/shopify';
 import type { Product } from 'lib/shopify/types';
 import Image from 'next/image';
@@ -11,63 +10,76 @@ export default async function FeaturedProducts() {
   } catch {
     products = [];
   }
-
-  const featured = products.slice(0, 3);
+  const featured = products.slice(0, 6);
 
   return (
-    <section className="bg-white py-12 md:py-[80px]">
-      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-        <h2 className="font-heading font-bold text-[32px] md:text-[48px] text-center mb-10 md:mb-12">Our Sea Moss Range</h2>
-
-        {featured.length === 0 ? (
-          <p className="text-center font-body text-[#888] py-10">
-            Products loading — connect Shopify to see items.
+    <section className="bg-[#0A0908] py-12 md:py-[96px] px-5 md:px-[64px]">
+      <div className="max-w-[1280px] mx-auto">
+        <div className="text-center mb-12">
+          <p className="font-sub font-bold text-[12px] tracking-[3.6px] uppercase text-[#FFD700] mb-2">
+            WHAT&apos;S HOT
           </p>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            {featured.map((product) => (
-              <Link
-                key={product.handle}
-                href={`/product/${product.handle}`}
-                className="bg-white rounded-2xl border border-[#f0f0f0] overflow-hidden hover:shadow-md transition-shadow"
-              >
-                <div className="bg-[#f8f7f5] p-10 flex justify-center items-center h-[280px] relative">
-                  <span className="absolute top-4 left-4 bg-badge-bg text-badge-text font-body font-semibold text-[13px] rounded-[100px] px-3 py-1">
-                    Best Seller
+          <h2
+            className="font-heading text-[40px] md:text-[60px] text-white"
+            style={{ textShadow: '0 0 20px rgba(255,215,0,0.3)' }}
+          >
+            BEST SELLERS
+          </h2>
+          <p className="font-body italic text-[16px] text-brand-muted mt-2">
+            The pieces everyone&apos;s talking about.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+          {featured.map((product) => (
+            <Link
+              key={product.handle}
+              href={`/product/${product.handle}`}
+              className="bg-black border border-brand-card block hover:border-brand-primary transition-colors"
+            >
+              <div className="relative aspect-square bg-[#0A0908] overflow-hidden">
+                {product.featuredImage ? (
+                  <Image
+                    src={product.featuredImage.url}
+                    alt={product.featuredImage.altText || product.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-contain"
+                  />
+                ) : (
+                  <div className="h-full w-full bg-[#111111]" />
+                )}
+                <div className="absolute top-4 right-4 bg-brand-primary text-black font-body font-semibold text-[12px] tracking-[0.3px] uppercase px-3 py-1">
+                  BEST SELLER
+                </div>
+              </div>
+              <div className="p-6">
+                <h3 className="font-body font-light text-[18px] text-white mb-2">{product.title}</h3>
+                <div className="flex items-center justify-between">
+                  <span className="font-body font-light text-[20px] text-white">
+                    {new Intl.NumberFormat('en-US', {
+                      style: 'currency',
+                      currency: product.priceRange.minVariantPrice.currencyCode,
+                      maximumFractionDigits: 0,
+                    }).format(Number(product.priceRange.minVariantPrice.amount))}
                   </span>
-                  {product.featuredImage ? (
-                    <Image
-                      src={product.featuredImage.url}
-                      alt={product.featuredImage.altText || product.title}
-                      width={200}
-                      height={200}
-                      className="object-contain max-h-[200px]"
-                    />
-                  ) : (
-                    <div className="w-[200px] h-[200px] bg-[#e8e4dc] rounded-xl" />
-                  )}
+                  <span className="font-body text-[14px] text-brand-primary tracking-[0.7px] uppercase">
+                    VIEW DETAILS →
+                  </span>
                 </div>
-                <div className="p-6">
-                  <h3 className="font-heading font-bold text-[18px] mb-1">{product.title}</h3>
-                  <div className="flex items-center gap-2 mb-4">
-                    <span className="text-[#f4a81d] text-[13px]">★★★★★</span>
-                    <span className="font-body text-[13px] text-[#888]">(2,400+)</span>
-                  </div>
-                  <div className="mb-5">
-                    <Price
-                      className="font-heading font-extrabold text-[20px]"
-                      amount={product.priceRange.minVariantPrice.amount}
-                      currencyCode={product.priceRange.minVariantPrice.currencyCode}
-                    />
-                  </div>
-                  <div className="bg-brand-primary text-white font-body font-semibold text-[16px] px-6 py-3 rounded-lg text-center tracking-[0.02em]">
-                    Shop Now
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        )}
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        <div className="text-center mt-12">
+          <Link
+            href="/collections/all"
+            className="inline-block border border-white bg-transparent text-white font-body text-[14px] uppercase tracking-[1px] px-10 py-[13px] hover:bg-white hover:text-black transition-all"
+          >
+            VIEW ALL PRODUCTS
+          </Link>
+        </div>
       </div>
     </section>
   );

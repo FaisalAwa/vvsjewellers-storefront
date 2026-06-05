@@ -1,29 +1,23 @@
 export default function Newsletter() {
   return (
-    <section className="bg-brand-dark py-12 md:py-[80px]">
-      <div className="max-w-[600px] mx-auto px-5 md:px-10 text-center">
-        <h2 className="font-heading font-extrabold text-[30px] md:text-[40px] text-white mb-4">
-          Get £10 off your first order
-        </h2>
-        <p className="font-body text-[15px] md:text-[16px] text-white/60 mb-8 leading-[1.6]">
-          Join 12,000+ subscribers. Wellness tips, recipes, and exclusive offers — straight to your inbox.
-        </p>
-        <form className="flex flex-col sm:flex-row gap-3 mb-4">
+    <section className="bg-[#111111] border-t border-[#2A2A2A] py-12 md:py-[80px] px-5 md:px-[80px] text-center">
+      <div className="max-w-[560px] mx-auto">
+        <span className="font-body text-[11px] font-semibold tracking-[3px] uppercase text-brand-primary block mb-3">Stay in the Loop</span>
+        <h2 className="font-heading font-black text-[28px] md:text-[36px] uppercase text-white mb-3">New Arrivals & Exclusive Drops</h2>
+        <p className="font-body text-[14px] text-[#9A9A9A] mb-8">Be the first to know about new pieces, limited drops, and special offers.</p>
+        <form className="flex border border-[#2A2A2A]">
           <input
             type="email"
-            placeholder="Enter your email address"
-            className="flex-1 bg-white/10 border border-white/20 rounded-lg px-5 py-4 font-body text-[15px] text-white placeholder:text-white/40 outline-none focus:border-white/50"
+            placeholder="Your email address"
+            className="flex-1 bg-transparent border-none outline-none px-4 py-3 font-body text-[13px] text-white placeholder:text-[#555]"
           />
           <button
             type="submit"
-            className="bg-brand-dark-green text-white border-none rounded-lg px-7 py-4 font-body font-semibold text-[15px] cursor-pointer whitespace-nowrap hover:opacity-90 transition-opacity"
+            className="bg-brand-primary text-black font-heading font-bold text-[12px] uppercase tracking-[1.5px] px-6 py-3 hover:opacity-90 transition-opacity whitespace-nowrap"
           >
-            Get £10 Off
+            Subscribe
           </button>
         </form>
-        <p className="font-body text-[12px] text-white/40">
-          By subscribing, you agree to our Privacy Policy. Unsubscribe at any time.
-        </p>
       </div>
     </section>
   );

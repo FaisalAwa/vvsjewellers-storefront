@@ -1,91 +1,92 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 const SHOP_LINKS = [
-  { label: 'Sea Moss Gels', href: '/collections/sea-moss-gels' },
-  { label: 'Capsules', href: '/collections/capsules' },
-  { label: 'Soap', href: '/collections/soap' },
-  { label: 'Raw Wild', href: '/collections/raw-wild' },
-  { label: 'Pure Extracts', href: '/collections/pure-extracts' },
-  { label: 'Juice', href: '/collections/juice' },
+  { label: 'All Products', href: '/collections/all' },
+  { label: 'Chains', href: '/collections/chains' },
+  { label: 'Pendants', href: '/collections/pendants' },
+  { label: 'Bracelets', href: '/collections/bracelets' },
+  { label: 'Rings', href: '/collections/rings' },
+  { label: 'Custom Order', href: '/collections/custom' },
 ];
 
 const HELP_LINKS = [
-  { label: 'FAQs', href: '/pages/faqs' },
-  { label: 'Recipes', href: '/pages/recipes' },
+  { label: 'About Us', href: '/about' },
   { label: 'Contact', href: '/pages/contact' },
   { label: 'Shipping', href: '/pages/shipping' },
-  { label: 'Store Locator', href: '/pages/store-locator' },
-  { label: 'About', href: '/about' },
+  { label: 'Returns', href: '/pages/returns' },
+  { label: 'FAQs', href: '/pages/faqs' },
+  { label: 'Sell Your Gold', href: '/pages/sell-gold' },
 ];
 
 const SOCIALS = [
   { label: 'IG', href: 'https://instagram.com' },
   { label: 'TK', href: 'https://tiktok.com' },
-  { label: 'YT', href: 'https://youtube.com' },
+  { label: 'FB', href: 'https://facebook.com' },
 ];
 
-const PAYMENTS = ['VISA', 'MC', 'AMEX', 'Apple Pay', 'G Pay', 'Klarna'];
+const PAYMENTS = ['VISA', 'MC', 'AMEX', 'Apple Pay', 'G Pay'];
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-primary border-t border-white/15 pt-12 md:pt-16 pb-8">
-      <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-        <div className="grid grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr] gap-8 md:gap-12 mb-10 md:mb-14">
+    <footer className="bg-black border-t border-[#2A2A2A] pt-14 pb-8">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-[80px]">
+        <div className="grid grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr] gap-8 md:gap-12 mb-12">
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="font-accent font-bold text-[24px] text-white block mb-4">
-              H&amp; HOLISTICS
+            <Link href="/" className="inline-block mb-5">
+              <Image src="/vvs-logo.png" alt="VVS Jewelers" width={44} height={44} className="object-contain" />
             </Link>
-            <p className="font-body text-[15px] text-white/70 leading-[1.7] mb-6 max-w-[300px]">
-              Wildcrafted sea moss from St. Lucia, made fresh and delivered to your door. 92 minerals. One jar. Endless results.
+            <p className="font-body text-[13px] text-[#9A9A9A] leading-[1.7] mb-6 max-w-[280px]">
+              Family-owned jewelry store in Dolphin Mall, Miami. Premium moissanite, lab-grown diamonds, and custom designs.
             </p>
-            <div className="flex gap-4">
+            <div className="flex gap-3">
               {SOCIALS.map((s) => (
-                <a key={s.label} href={s.href} aria-label={s.label} className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center text-white font-body text-[14px] hover:bg-white/25 transition-colors">
+                <a key={s.label} href={s.href} aria-label={s.label}
+                  className="w-9 h-9 border border-[#2A2A2A] flex items-center justify-center text-white font-body text-[12px] hover:border-brand-primary hover:text-brand-primary transition-colors">
                   {s.label}
                 </a>
               ))}
             </div>
           </div>
           <div>
-            <h4 className="font-heading font-bold text-[14px] text-white tracking-[0.08em] uppercase mb-5">Shop</h4>
+            <h4 className="font-heading font-bold text-[12px] text-white tracking-[2px] uppercase mb-5">Shop</h4>
             <ul className="flex flex-col gap-3">
               {SHOP_LINKS.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="font-body text-[15px] text-white/70 hover:text-white transition-colors">{link.label}</Link>
+                  <Link href={link.href} className="font-body text-[13px] text-[#9A9A9A] hover:text-white transition-colors">{link.label}</Link>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h4 className="font-heading font-bold text-[14px] text-white tracking-[0.08em] uppercase mb-5">Help</h4>
+            <h4 className="font-heading font-bold text-[12px] text-white tracking-[2px] uppercase mb-5">Help</h4>
             <ul className="flex flex-col gap-3">
               {HELP_LINKS.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="font-body text-[15px] text-white/70 hover:text-white transition-colors">{link.label}</Link>
+                  <Link href={link.href} className="font-body text-[13px] text-[#9A9A9A] hover:text-white transition-colors">{link.label}</Link>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h4 className="font-heading font-bold text-[14px] text-white tracking-[0.08em] uppercase mb-5">Contact</h4>
+            <h4 className="font-heading font-bold text-[12px] text-white tracking-[2px] uppercase mb-5">Visit Us</h4>
             <div className="flex flex-col gap-3">
-              <a href="mailto:hello@healthandholistics.com" className="font-body text-[15px] text-white/70 hover:text-white transition-colors">
-                hello@healthandholistics.com
-              </a>
-              <p className="font-body text-[15px] text-white/70">United Kingdom</p>
-              <p className="font-body text-[14px] text-white/50">Mon–Fri, 9am–5pm GMT</p>
-              <div className="mt-2 bg-white/10 rounded-lg px-4 py-[10px] inline-block">
-                <span className="text-[#f4a81d] text-[13px] font-semibold">★★★★★</span>
-                <span className="font-body text-[12px] text-white/70 ml-2">Trustpilot</span>
+              <div>
+                <p className="font-body text-[13px] text-[#9A9A9A] leading-[1.7]">Dolphin Mall<br />11401 NW 12th St<br />Miami, FL 33172</p>
               </div>
+              <div>
+                <p className="font-body text-[11px] text-[#9A9A9A] uppercase tracking-[1px] mb-1">Hours</p>
+                <p className="font-body text-[13px] text-[#9A9A9A]">Mon–Sat: 10am–9pm<br />Sun: 10am–7pm</p>
+              </div>
+              <a href="mailto:info@vvsjewelers.com" className="font-body text-[13px] text-[#9A9A9A] hover:text-white transition-colors">info@vvsjewelers.com</a>
             </div>
           </div>
         </div>
-        <div className="border-t border-white/15 pt-8 flex items-center justify-between flex-wrap gap-4">
-          <p className="font-body text-[14px] text-white/50">© 2025 Health &amp; Holistics Ltd. All rights reserved.</p>
+        <div className="border-t border-[#2A2A2A] pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="font-body text-[12px] text-[#9A9A9A]">© 2025 VVS Jewelers. All rights reserved.</p>
           <div className="flex gap-2 flex-wrap">
-            {PAYMENTS.map((payment) => (
-              <div key={payment} className="bg-white/20 rounded px-[10px] py-1 text-[12px] font-bold text-white">{payment}</div>
+            {PAYMENTS.map((p) => (
+              <div key={p} className="bg-[#1A1A1A] border border-[#2A2A2A] px-[10px] py-1 text-[11px] font-bold text-[#9A9A9A]">{p}</div>
             ))}
           </div>
         </div>

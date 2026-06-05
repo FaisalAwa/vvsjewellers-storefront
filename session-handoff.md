@@ -1,65 +1,53 @@
-# Session Handoff — HealthAndHolistics
+# Session Handoff — VVSJewellersCopy
 
 ## Status
 - Session 1: ✅ COMPLETE
 - Session 2: NOT STARTED
 
-## Client Details
-- Store: faisallstore3testing.myshopify.com
-- Display Name: H& HOLISTICS
-- Shopify Token: ✅ Set in .env.local
-
 ## Pages Done
-| Page | Route | Components |
+| Page | Route | File |
 |---|---|---|
-| Home | / | AnnounceBar, HeroSection, WhyItWorks, FeaturedProducts, DragonsDen, Testimonials, PureSource, ExpertSection, FAQAccordion, Newsletter, Sustainability, Footer |
-| Product | /product/[handle] | Gallery, ProductDescription, Testimonials, FAQAccordion, Newsletter, Footer |
-| Collection | /collections/[handle] | CollectionHeader, CollectionFilters, CollectionGrid, SortSelector, Footer |
+| Home | / | app/page.tsx |
+| Collection | /collections/[handle] | app/collections/[handle]/page.tsx |
+| Product | /product/[handle] | app/product/[handle]/page.tsx |
+| About | /about | app/about/page.tsx |
 
-## Components Created/Updated
-- `components/home/AnnounceBar.tsx` — scrolling ticker, dark bg
-- `components/home/HeroSection.tsx` — 2-col hero with product-full-spectrum.png
-- `components/home/WhyItWorks.tsx` — bento grid 5-card layout
-- `components/home/FeaturedProducts.tsx` — live Shopify products
-- `components/home/DragonsDen.tsx` — dark section with dragons-den.jpg
-- `components/home/Testimonials.tsx` — 6-card teal bg section
-- `components/home/PureSource.tsx` — cream bg feature rows
-- `components/home/ExpertSection.tsx` — horizontal scroll expert cards
-- `components/home/FAQAccordion.tsx` — client accordion (home + product pages)
-- `components/home/Newsletter.tsx` — dark email signup
-- `components/home/Sustainability.tsx` — teal 3-card section (NEW)
-- `components/layout/navbar/index.tsx` — white navbar, Playfair Display logo
-- `components/layout/footer.tsx` — teal footer
-- `components/cart/open-cart.tsx` — teal cart icon
-- `components/collection/CollectionHeader.tsx` — cream header
-- `components/collection/CollectionFilters.tsx` — real Shopify collections sidebar
-- `components/collection/CollectionGrid.tsx` — H&H styled product grid
-- `components/collection/SortSelector.tsx` — light theme sort dropdown
-
-## Brand Colors
-- Primary Teal: #047170
-- Dark BG: #0d0d0d
-- Dark Green: #1c5c3a
-- Cream: #f5f2ec
-- Badge: #ebf5ef / #1c5c3a
-
-## Fonts
-- Manrope (headings / font-heading)
-- DM Sans (body / font-body)
-- Playfair Display (accent / font-accent)
-- Barlow Condensed (display / font-display)
+## Components Created
+- components/home/VVSHero.tsx
+- components/home/VVSTrustBar.tsx
+- components/home/VVSCategoryCards.tsx
+- components/home/FeaturedProducts.tsx (Shopify API)
+- components/home/VVSCustomSection.tsx
+- components/home/VVSDesignedMoments.tsx
+- components/home/VVSMetalTrading.tsx
+- components/home/VVSTestimonials.tsx
+- components/home/VVSUpgradeCTA.tsx
+- components/home/Newsletter.tsx
+- components/collection/CollectionFilters.tsx (Shopify API)
+- components/collection/CollectionGrid.tsx (Shopify API)
+- components/collection/CollectionHeader.tsx
+- components/collection/SortSelector.tsx (client, URL params)
+- components/layout/navbar/index.tsx (Shopify collections dropdown)
+- components/layout/footer.tsx
 
 ## TypeScript: ✅ Clean
-## Images: ✅ Verified (all 6 images confirmed in /public)
-## Shopify Token: ✅ Set
+## Images: ✅ Verified
+
+## Shopify Credentials
+- Token: ⏳ Pending real VVS Jewelers credentials
+- .env.local currently has faisallstore3testing.myshopify.com (test store)
+- Need real: SHOPIFY_STORE_DOMAIN + SHOPIFY_STOREFRONT_ACCESS_TOKEN for vvsjewellers store
 
 ## Session 2 Start Commands
+```
 cd D:\files\waves-shopify-base && claude
 → Read session-handoff.md
+→ Update .env.local with real Shopify credentials if not done
 → Run /session2
+```
 
 ## Notes
-- No logo file — navbar uses "H& HOLISTICS" text in Playfair Display
-- Product route is /product/[handle] (boilerplate convention, not /products/)
-- Sustainability is a new component added beyond the original HTML
-- FAQAccordion is reused on both home and product pages
+- Dark gold theme: #9E8864 brand-primary throughout
+- Fonts: Bebas Neue (heading), Montserrat (sub), Work Sans (body)
+- Mobile hero: fixed `absolute` layout replaced with responsive flex layout
+- Old unused components (DragonsDen, Hero, HeroSection, WhyItWorks) not imported — safe to ignore

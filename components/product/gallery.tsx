@@ -31,66 +31,73 @@ export function Gallery({
 
   return (
     <form>
-      <div className="relative aspect-square h-full max-h-[550px] w-full overflow-hidden">
-        {images[imageIndex] && (
-          <Image
-            className="h-full w-full object-contain"
-            fill
-            sizes="(min-width: 1024px) 66vw, 100vw"
-            alt={images[imageIndex]?.altText as string}
-            src={images[imageIndex]?.src as string}
-            priority={true}
-          />
-        )}
-
+      <div className="flex flex-col md:flex-row gap-3">
+        {/* Vertical thumbnails — left on desktop, horizontal row on mobile */}
         {images.length > 1 ? (
-          <div className="absolute bottom-[15%] flex w-full justify-center">
-            <div className="mx-auto flex h-11 items-center rounded-full border border-white bg-neutral-50/80 text-neutral-500 backdrop-blur-sm dark:border-black dark:bg-neutral-900/80">
-              <button
-                formAction={() => updateImage(previousImageIndex.toString())}
-                aria-label="Previous product image"
-                className={buttonClassName}
-              >
-                <ArrowLeftIcon className="h-5" />
-              </button>
-              <div className="mx-1 h-6 w-px bg-neutral-500"></div>
-              <button
-                formAction={() => updateImage(nextImageIndex.toString())}
-                aria-label="Next product image"
-                className={buttonClassName}
-              >
-                <ArrowRightIcon className="h-5" />
-              </button>
-            </div>
-          </div>
+          <ul className="flex flex-row md:flex-col gap-2 order-last md:order-first">
+            {images.map((image, index) => {
+              const isActive = index === imageIndex;
+              return (
+                <li key={image.src} className="w-[60px] md:w-[72px] aspect-square flex-shrink-0">
+                  <button
+                    formAction={() => updateImage(index.toString())}
+                    aria-label="Select product image"
+                    className={`h-full w-full bg-[#0A0A0A] p-1 border-2 transition-colors ${
+                      isActive
+                        ? 'border-brand-primary bg-[rgba(255,215,0,0.05)]'
+                        : 'border-[rgba(255,255,255,0.15)] opacity-60 hover:opacity-100 hover:border-[rgba(255,215,0,0.4)]'
+                    }`}
+                  >
+                    <GridTileImage
+                      alt={image.altText}
+                      src={image.src}
+                      width={72}
+                      height={72}
+                      active={isActive}
+                    />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         ) : null}
-      </div>
 
-      {images.length > 1 ? (
-        <ul className="my-12 flex items-center flex-wrap justify-center gap-2 overflow-auto py-1 lg:mb-0">
-          {images.map((image, index) => {
-            const isActive = index === imageIndex;
+        {/* Main image */}
+        <div className="relative aspect-square flex-1 overflow-hidden bg-[#0A0908]">
+          {images[imageIndex] && (
+            <Image
+              className="h-full w-full object-contain"
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              alt={images[imageIndex]?.altText as string}
+              src={images[imageIndex]?.src as string}
+              priority={true}
+            />
+          )}
 
-            return (
-              <li key={image.src} className="h-20 w-20">
+          {images.length > 1 ? (
+            <div className="absolute bottom-4 flex w-full justify-center">
+              <div className="mx-auto flex h-10 items-center border border-[rgba(255,215,0,0.3)] bg-black/70 backdrop-blur-sm">
                 <button
-                  formAction={() => updateImage(index.toString())}
-                  aria-label="Select product image"
-                  className="h-full w-full"
+                  formAction={() => updateImage(previousImageIndex.toString())}
+                  aria-label="Previous product image"
+                  className={buttonClassName}
                 >
-                  <GridTileImage
-                    alt={image.altText}
-                    src={image.src}
-                    width={80}
-                    height={80}
-                    active={isActive}
-                  />
+                  <ArrowLeftIcon className="h-4 text-white" />
                 </button>
-              </li>
-            );
-          })}
-        </ul>
-      ) : null}
+                <div className="mx-1 h-5 w-px bg-[rgba(255,255,255,0.2)]"></div>
+                <button
+                  formAction={() => updateImage(nextImageIndex.toString())}
+                  aria-label="Next product image"
+                  className={buttonClassName}
+                >
+                  <ArrowRightIcon className="h-4 text-white" />
+                </button>
+              </div>
+            </div>
+          ) : null}
+        </div>
+      </div>
     </form>
   );
 }

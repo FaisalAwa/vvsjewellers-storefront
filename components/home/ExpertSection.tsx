@@ -13,6 +13,13 @@ const EXPERTS = [
     bg: '#1a1a2e',
     quote: '"POWER+ has become a staple in my client protocols. Recovery times have improved dramatically across the board."',
   },
+    {
+    initial: 'F',
+    name: 'Faisal Awan',
+    role: 'AI Engineer',
+    bg: '#1a1a2e',
+    quote: '"Its nice and perfect"',
+  },
   {
     initial: 'J',
     name: 'Jade Thompson',

@@ -1,18 +1,25 @@
 {
-  "client": "HealthAndHolistics",
-  "store_handle": "faisallstore3testing.myshopify.com",
+  "client": "VVSJewellersCopy",
+  "store_handle": "vvsjewellers",
   "shopify_api_version": "2024-07",
-  "shopify_pending": false,
+  "shopify_pending": true,
   "session1_complete": true,
   "session2_complete": false,
-  "pages_expected": ["home", "product", "collection"],
-  "pages_done": ["home", "product", "collection"],
+  "pages_expected": ["home", "collection", "product", "about"],
+  "pages_done": ["home", "collection", "product", "about"],
   "pages_remaining": [],
   "typescript_clean": true,
   "images_verified": true,
   "github_repo": null,
   "netlify_url": null,
-  "figma_url": "https://www.figma.com/design/p7X4dA2nfORktKlFcrjw08/Health-and-Holistics--Copy-?node-id=2017-717",
-  "created_at": "2026-05-15T00:00:00Z",
-  "last_updated": "2026-05-15T14:00:00Z"
+  "figma_url": "https://www.figma.com/design/szZI3nCmLfRHP1z9P34Zyh/VVS-jewelers--Copy-",
+  "figma_frames_found": 4,
+  "figma_pages": {
+    "home": "node-id=2011-3",
+    "necklace": "node-id=2011-725",
+    "product": "node-id=2013-9234",
+    "about": "node-id=2013-3347"
+  },
+  "created_at": "2026-06-04T00:25:00Z",
+  "last_updated": "2026-06-04T06:30:00Z"
 }
