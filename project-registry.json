@@ -4,18 +4,18 @@
   "shopify_api_version": "2024-07",
   "shopify_pending": false,
   "session1_complete": true,
-  "session2_complete": false,
+  "session2_complete": true,
   "pages_expected": ["home", "collection", "product", "about"],
   "pages_done": ["home", "collection", "product", "about"],
   "pages_remaining": [],
   "typescript_clean": true,
   "images_verified": true,
-  "github_repo": null,
-  "netlify_url": null,
+  "github_repo": "https://github.com/FaisalAwa/vvsjewellers-storefront",
+  "netlify_url": "https://vvsjewellers.netlify.app",
   "figma_url": "https://www.figma.com/design/szZI3nCmLfRHP1z9P34Zyh/VVS-jewelers--Copy-?node-id=2011-725",
   "figma_frames_found": 1,
   "logo": { "file": "public/logo.svg", "type": "image", "displayName": "VVS Jewelers", "placed_in": ["navbar", "footer"] },
   "logo_fixed": true,
   "created_at": "2026-06-10T00:00:00Z",
-  "last_updated": "2026-06-10T06:17:00Z"
+  "last_updated": "2026-06-11T06:20:00Z"
 }

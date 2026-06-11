@@ -2,7 +2,13 @@
 
 ## Status
 - Session 1: ✅ COMPLETE
-- Session 2: NOT STARTED
+- Session 2: ✅ COMPLETE
+
+## Deployment
+- GitHub: https://github.com/FaisalAwa/vvsjewellers-storefront
+- Netlify: https://vvsjewellers.netlify.app
+- Netlify Site ID: 939d6913-1cb2-4ea8-be46-8e7cf7395a5d
+- Env vars: Set (SHOPIFY_STORE_DOMAIN, SHOPIFY_STOREFRONT_ACCESS_TOKEN, SHOPIFY_REVALIDATION_SECRET, NEXT_PUBLIC_SITE_URL)
 
 ## Pages Done
 | Page | Route | File |
