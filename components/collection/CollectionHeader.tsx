@@ -5,13 +5,18 @@ interface CollectionHeaderProps {
 
 export default function CollectionHeader({ title, description }: CollectionHeaderProps) {
   return (
-    <div className="bg-[#111111] border-b border-[#2A2A2A] px-5 md:px-[80px] py-10 md:py-16 text-center">
-      <span className="font-body text-[11px] font-semibold tracking-[3px] uppercase text-brand-primary block mb-3">Premium Collection</span>
-      <h1 className="font-heading font-black text-[36px] md:text-[56px] text-white uppercase leading-[1.0] mb-3">
+    <div className="px-5 md:px-[96px] py-16 md:py-[128px] bg-gradient-to-b from-black via-[#0a0a0a] to-black border-b border-brand-primary/20 text-center">
+      <p className="font-sub font-bold text-[12px] text-brand-primary tracking-[3.6px] uppercase mb-4">
+        PREMIUM COLLECTION
+      </p>
+      <h1
+        className="font-heading text-[56px] md:text-[108px] text-white leading-none tracking-[-3.2px]"
+        style={{ textShadow: '0px 0px 20px rgba(255,215,0,0.3)' }}
+      >
         {title}
       </h1>
       {description && (
-        <p className="font-body text-[14px] text-[#9A9A9A] leading-[1.6] max-w-[500px] mx-auto">
+        <p className="font-body font-light text-[16px] text-[#9ca3af] leading-[26px] max-w-[560px] mx-auto mt-6">
           {description}
         </p>
       )}

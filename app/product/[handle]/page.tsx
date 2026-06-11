@@ -6,7 +6,6 @@ import { HIDDEN_PRODUCT_TAG } from "lib/constants";
 import { getProduct, getProductRecommendations } from "lib/shopify";
 import type { Image } from "lib/shopify/types";
 import type { Metadata } from "next";
-import NextImage from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -33,15 +32,6 @@ export async function generateMetadata(props: {
     openGraph: url ? { images: [{ url, width, height, alt }] } : null,
   };
 }
-
-const REVIEWS = [
-  { name: 'Marcus T.', product: 'Custom Pendant', text: '"The custom pendant they made for me is absolutely fire. The attention to detail is insane. Everyone asks where I got it from. Worth every penny."', avatar: '/product/review-marcus.jpg' },
-  { name: 'David L.', product: 'Engagement Ring', text: '"Bought my fiancée\'s engagement ring here. The whole process was smooth, they walked me through everything. She absolutely loves it. Best decision I made."', avatar: '/product/review-david.jpg' },
-  { name: 'Jasmine R.', product: 'Cuban Link Chain', text: '"Quality is unmatched. I\'ve bought from other jewelers before but nothing comes close to what Moses delivers. The Cuban link chain is heavy and clean."', avatar: '/product/review-jasmine.jpg' },
-  { name: 'Chris M.', product: 'Tennis Bracelet', text: '"Fast shipping, great communication, and the bracelet looks even better in person. The VVS stones are crystal clear. Highly recommend."', avatar: '/product/review-chris.jpg' },
-  { name: 'Tyler B.', product: 'Custom Design', text: '"They helped me design exactly what I wanted. The 3D preview before production was clutch. Final piece came out perfect. 10/10 experience."', avatar: '/product/review-tyler.jpg' },
-  { name: 'Nina P.', product: 'Eternity Band', text: '"Been wearing my eternity band every day for a year now. Still looks brand new. The craftsmanship is next level. You get what you pay for."', avatar: '/product/review-nina.jpg' },
-];
 
 export default async function ProductPage(props: {
   params: Promise<{ handle: string }>;
@@ -75,18 +65,22 @@ export default async function ProductPage(props: {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
 
-      {/* Back link */}
-      <div className="px-5 md:px-[80px] py-4 border-b border-[#2A2A2A] bg-brand-dark">
-        <Link href="/collections/all" className="font-body text-[12px] font-medium uppercase tracking-[1px] text-[#9A9A9A] hover:text-white transition-colors flex items-center gap-2">
-          ← Back to Collection
-        </Link>
+      {/* Breadcrumb */}
+      <div className="px-5 md:px-[64px] py-4 border-b border-brand-border bg-black">
+        <div className="flex items-center gap-2 font-body text-[13px] text-[#6b7280]">
+          <Link href="/" className="hover:text-white transition-colors">Home</Link>
+          <span>/</span>
+          <Link href="/collections/all" className="hover:text-white transition-colors">Shop</Link>
+          <span>/</span>
+          <span className="text-[#9ca3af]">{product.title}</span>
+        </div>
       </div>
 
       {/* Product Detail */}
-      <section className="bg-brand-dark py-10 md:py-14">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-[80px]">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-start">
-            <Suspense fallback={<div className="w-full aspect-square bg-[#141414] border border-[#2A2A2A]" />}>
+      <section className="bg-black py-10 md:py-[48px]">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-[64px]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-[80px] items-start">
+            <Suspense fallback={<div className="w-full aspect-square bg-brand-card border border-brand-border" />}>
               <Gallery
                 images={product.images.slice(0, 5).map((image: Image) => ({
                   src: image.url,
@@ -98,44 +92,34 @@ export default async function ProductPage(props: {
               <Suspense fallback={null}>
                 <ProductDescription product={product} />
               </Suspense>
+              {/* Shipping meta */}
+              <div className="flex flex-wrap gap-3 mt-8">
+                {[
+                  { icon: 'M5 12h14M5 12l4-4m-4 4l4 4M19 12l-4-4m4 4l-4 4', label: 'Free Insured Shipping' },
+                  { icon: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4', label: 'Certificate Included' },
+                  { icon: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z', label: '24h Customer Support' },
+                ].map((item) => (
+                  <div key={item.label} className="flex items-center gap-2 border border-brand-border px-4 py-3 font-body text-[13px] text-[#9ca3af]">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9e8864" strokeWidth="1.5">
+                      <path d={item.icon} />
+                    </svg>
+                    {item.label}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="bg-brand-dark border-t border-[#2A2A2A] py-12 md:py-[96px]">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-[80px]">
-          <h2 className="font-heading text-[40px] md:text-[60px] text-white text-center mb-2" style={{ textShadow: '0 0 20px rgba(255,215,0,0.3)' }}>WHAT OUR CLIENTS SAY</h2>
-          <p className="font-body font-light italic text-[16px] text-brand-muted text-center mb-12">Real feedback from real customers.</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-            {REVIEWS.map((r) => (
-              <div key={r.name} className="bg-black border border-brand-card p-8 flex flex-col justify-between gap-4">
-                <div>
-                  <div className="flex gap-1 mb-4">
-                    <span className="text-brand-primary text-[14px]">★★★★★</span>
-                  </div>
-                  <p className="font-body font-light italic text-[15px] text-[#D1D5DB] leading-[24px]">{r.text}</p>
-                </div>
-                <div className="flex items-center gap-4 pt-6">
-                  <div className="relative w-12 h-12 rounded-full overflow-hidden flex-shrink-0">
-                    <NextImage src={r.avatar} alt={r.name} fill sizes="48px" className="object-cover" />
-                  </div>
-                  <div>
-                    <p className="font-body font-light text-[16px] text-white">{r.name}</p>
-                    <p className="font-body text-[12px] text-brand-faint">{r.product}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Reviews */}
+      <ProductReviews />
 
       {/* You Might Also Like */}
-      <section className="bg-[#0A0A0A] border-t border-[#2A2A2A] py-12 md:py-[64px]">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-[80px]">
-          <h2 className="font-heading text-[32px] md:text-[36px] uppercase text-white text-center mb-10" style={{ textShadow: '0 0 20px rgba(255,215,0,0.3)' }}>YOU MIGHT ALSO LIKE</h2>
+      <section className="bg-brand-surface border-t border-brand-border py-12 md:py-[64px]">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-[64px]">
+          <p className="font-sub font-bold text-[12px] text-brand-primary tracking-[3.6px] uppercase text-center mb-3">Related</p>
+          <h2 className="font-heading text-[32px] md:text-[40px] uppercase text-white text-center mb-10">YOU MIGHT ALSO LIKE</h2>
           <Suspense fallback={null}>
             <RelatedProducts id={product.id} />
           </Suspense>
@@ -143,28 +127,66 @@ export default async function ProductPage(props: {
       </section>
 
       {/* Newsletter */}
-      <section className="bg-[#0A0A0A] border-t border-b border-[rgba(255,215,0,0.2)] py-12 md:py-[80px] text-center">
+      <section className="bg-gradient-to-b from-black to-[#0d0800] border-t border-brand-secondary/20 py-12 md:py-[80px] text-center">
         <div className="max-w-[896px] mx-auto px-5">
-          <h2 className="font-heading text-[32px] md:text-[36px] uppercase text-white mb-4" style={{ textShadow: '0 0 20px rgba(255,215,0,0.3)' }}>STAY IN THE LOOP</h2>
-          <p className="font-sub font-light text-[17px] text-brand-muted mb-8">Get exclusive access to new drops, special offers, and insider updates.</p>
-          <form className="flex max-w-[576px] mx-auto">
+          <h2 className="font-heading text-[32px] md:text-[40px] uppercase text-white mb-3">JOIN VVS INNER CIRCLE</h2>
+          <p className="font-body font-light text-[16px] text-[#9ca3af] mb-8">Get exclusive access to new drops, special offers, and insider updates.</p>
+          <div className="flex flex-col sm:flex-row max-w-[480px] mx-auto border-b border-[#4b5563]">
             <input
               type="email"
-              placeholder="Enter your email"
-              className="flex-1 border-2 border-r-0 border-[rgba(255,215,0,0.3)] bg-transparent outline-none px-6 py-4 font-sub text-[15px] text-white placeholder:text-brand-muted"
+              placeholder="Email Address"
+              className="flex-1 bg-transparent border-none outline-none font-body font-light text-[16px] text-white placeholder:text-[#6b7280] py-3"
             />
             <button
               type="submit"
-              className="border-2 border-brand-primary bg-transparent text-brand-primary font-sub font-bold text-[13px] uppercase tracking-[2px] px-7 py-4 hover:bg-brand-primary hover:text-black transition-colors whitespace-nowrap"
+              className="font-body text-[14px] tracking-[1px] uppercase text-[#d1d5db] hover:text-brand-primary transition-colors py-3 pl-4 whitespace-nowrap"
             >
-              SUBSCRIBE
+              SUBSCRIBE →
             </button>
-          </form>
+          </div>
         </div>
       </section>
 
       <Footer />
     </>
+  );
+}
+
+function ProductReviews() {
+  const reviews = [
+    { text: '"Absolutely fire. The detail is insane. Everyone asks where I got it from. Worth every penny."', name: 'Marcus T.', initial: 'M' },
+    { text: '"The whole process was smooth, they walked me through everything. Best decision I made."', name: 'David R.', initial: 'D' },
+    { text: '"Quality is unmatched. Heavy and clean. Nothing comes close to what they deliver."', name: 'Jasmine L.', initial: 'J' },
+  ];
+  return (
+    <section className="bg-black border-t border-brand-border py-12 md:py-[64px]">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-[64px]">
+        <div className="flex items-center justify-center gap-4 mb-10">
+          <span className="font-heading text-[48px] md:text-[56px] text-brand-primary leading-none">4.9</span>
+          <div>
+            <div className="flex gap-1 mb-1">{Array.from({length:5}).map((_,i)=><span key={i} className="text-brand-primary text-[16px]">★</span>)}</div>
+            <p className="font-body text-[14px] text-[#9ca3af]">207 reviews</p>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {reviews.map((r) => (
+            <div key={r.name} className="border border-brand-border p-7">
+              <div className="flex gap-1 mb-4">{Array.from({length:5}).map((_,i)=><span key={i} className="text-brand-primary text-[14px]">★</span>)}</div>
+              <p className="font-body font-light text-[15px] text-[#d1d5db] leading-[24px] mb-8">{r.text}</p>
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-brand-secondary to-[#5a4030] flex items-center justify-center flex-shrink-0">
+                  <span className="font-heading text-[18px] text-white">{r.initial}</span>
+                </div>
+                <div>
+                  <p className="font-body font-semibold text-[15px] text-white">{r.name}</p>
+                  <p className="font-body text-[13px] text-[#6b7280]">Verified Customer</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -179,15 +201,15 @@ async function RelatedProducts({ id }: { id: string }) {
   if (!relatedProducts.length) return null;
 
   return (
-    <ul className="grid grid-cols-2 md:grid-cols-4 gap-6">
+    <ul className="grid grid-cols-2 md:grid-cols-4 gap-[2px]">
       {relatedProducts.slice(0, 4).map((product) => (
         <li key={product.handle}>
           <Link
-            className="block border-2 border-[rgba(255,215,0,0.2)] bg-gradient-to-b from-[#0A0A0A] to-black group hover:border-brand-primary transition-colors"
+            className="block border border-brand-border bg-black group hover:border-brand-secondary transition-colors"
             href={`/product/${product.handle}`}
             prefetch={true}
           >
-            <div className="aspect-square overflow-hidden relative">
+            <div className="aspect-square overflow-hidden relative bg-brand-card">
               <GridTileImage
                 alt={product.title}
                 src={product.featuredImage?.url}
@@ -195,10 +217,13 @@ async function RelatedProducts({ id }: { id: string }) {
                 sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
               />
             </div>
-            <div className="p-5">
-              <h3 className="font-sub font-light text-[16px] text-white mb-1">{product.title}</h3>
-              <p className="font-sub font-light text-[18px] text-white">
-                ${parseFloat(product.priceRange.minVariantPrice.amount).toLocaleString()}
+            <div className="p-4">
+              <h3 className="font-body font-light text-[15px] text-white mb-1">{product.title}</h3>
+              <p className="font-body font-light text-[18px] text-white">
+                {new Intl.NumberFormat('en-US', {
+                  style: 'currency',
+                  currency: product.priceRange.minVariantPrice.currencyCode,
+                }).format(Number(product.priceRange.minVariantPrice.amount))}
               </p>
             </div>
           </Link>

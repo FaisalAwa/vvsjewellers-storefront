@@ -11,8 +11,8 @@ export default async function CollectionFilters({ activeHandle }: { activeHandle
   }
 
   return (
-    <aside className="w-full md:w-[220px] md:flex-shrink-0">
-      <h3 className="font-heading font-bold text-[11px] tracking-[2px] uppercase text-[#9A9A9A] mb-4">
+    <aside className="w-full md:w-[220px] md:flex-shrink-0 border-r border-brand-border md:pr-6 pb-6 md:pb-0">
+      <h3 className="font-sub font-bold text-[11px] tracking-[2.5px] uppercase text-[#9ca3af] mb-4">
         Collections
       </h3>
       <ul className="flex flex-wrap gap-2 md:flex-col md:gap-0 md:space-y-1">
@@ -21,8 +21,8 @@ export default async function CollectionFilters({ activeHandle }: { activeHandle
             href="/collections/all"
             className={`block font-body text-[13px] py-2 px-3 transition-colors ${
               activeHandle === 'all' || !activeHandle
-                ? 'bg-brand-primary text-black font-semibold'
-                : 'text-[#9A9A9A] hover:text-white hover:bg-[#1A1A1A]'
+                ? 'border border-brand-secondary bg-brand-primary/10 text-white'
+                : 'text-[#9ca3af] hover:text-white hover:bg-brand-surface'
             }`}
           >
             All Products
@@ -36,8 +36,8 @@ export default async function CollectionFilters({ activeHandle }: { activeHandle
                 href={`/collections/${col.handle}`}
                 className={`block font-body text-[13px] py-2 px-3 transition-colors ${
                   activeHandle === col.handle
-                    ? 'bg-brand-primary text-black font-semibold'
-                    : 'text-[#9A9A9A] hover:text-white hover:bg-[#1A1A1A]'
+                    ? 'border border-brand-secondary bg-brand-primary/10 text-white'
+                    : 'text-[#9ca3af] hover:text-white hover:bg-brand-surface'
                 }`}
               >
                 {col.title}

@@ -1,7 +1,7 @@
 import CollectionFilters from 'components/collection/CollectionFilters';
 import CollectionGrid from 'components/collection/CollectionGrid';
 import CollectionHeader from 'components/collection/CollectionHeader';
-import Newsletter from 'components/home/Newsletter';
+import CollectionNewsletter from 'components/collection/CollectionNewsletter';
 import Footer from 'components/layout/footer';
 import { getCollection } from 'lib/shopify';
 import type { Metadata } from 'next';
@@ -14,7 +14,7 @@ export async function generateMetadata(props: {
 
   return {
     title: collection?.title ?? 'All Products',
-    description: collection?.description ?? 'Browse our premium jewelry collection — chains, pendants, bracelets, rings, and custom pieces.',
+    description: collection?.description ?? 'Browse our product collection.',
   };
 }
 
@@ -28,7 +28,7 @@ export default async function CollectionPage(props: {
   const collection = handle !== 'all' ? await getCollection(handle).catch(() => null) : null;
 
   const title = collection?.title ?? (handle === 'all' ? 'All Products' : handle.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()));
-  const description = collection?.description ?? 'Premium moissanite and lab-grown diamond jewelry. Handpicked pieces built with precision and purpose.';
+  const description = collection?.description ?? 'Browse our products.';
 
   return (
     <>
@@ -37,7 +37,7 @@ export default async function CollectionPage(props: {
         <CollectionFilters activeHandle={handle} />
         <CollectionGrid handle={handle} sort={sort} />
       </div>
-      <Newsletter />
+      <CollectionNewsletter />
       <Footer />
     </>
   );

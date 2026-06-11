@@ -28,7 +28,7 @@ export default function SortSelector({ current }: { current?: string }) {
     <select
       value={current ?? ''}
       onChange={handleChange}
-      className="px-4 py-2 border border-[#2A2A2A] font-body text-[13px] text-[#9A9A9A] bg-[#141414] focus:outline-none focus:border-brand-primary cursor-pointer"
+      className="px-4 py-2 border border-brand-border font-body text-[13px] text-[#d1d5db] bg-black focus:outline-none focus:border-brand-secondary cursor-pointer appearance-none"
     >
       {SORT_OPTIONS.map((opt) => (
         <option key={opt.value} value={opt.value}>

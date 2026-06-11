@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-primary: #9E8864;
-  --color-brand-secondary: #9E8864;
-  --color-brand-dark: #0A0A0A;
-  --color-brand-bg-secondary: #111111;
-  --color-brand-bg-tertiary: #141414;
-  --color-brand-border: #2A2A2A;
-  --color-brand-card: #111827;
-  --color-brand-muted: #9CA3AF;
-  --color-brand-faint: #6B7280;
-  --color-star: #9E8864;
+  --color-brand-primary: #ffd700;
+  --color-brand-secondary: #9e8864;
+  --color-brand-dark: #000000;
+  --color-brand-surface: #0a0a0a;
+  --color-brand-card: #0a0908;
+  --color-brand-border: #111827;
+  --color-brand-muted: #9ca3af;
+  --color-brand-faint: #6b7280;
+  --color-brand-text-secondary: #d1d5db;
+  --color-brand-text-tertiary: #9ca3af;
+  --color-star: #ffd700;
 
   --font-heading: var(--font-bebas), 'Bebas Neue', sans-serif;
   --font-sub: var(--font-montserrat), 'Montserrat', sans-serif;
@@ -44,5 +45,5 @@
 a,
 input,
 button {
-  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#9E8864] focus-visible:ring-offset-2;
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2;
 }

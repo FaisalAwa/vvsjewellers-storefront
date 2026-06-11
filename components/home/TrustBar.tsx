@@ -1,24 +1,20 @@
 const TRUST_ITEMS = [
-  'Custom Design Experts',
-  'Natural & Lab Diamonds',
-  'Worldwide Shipping',
-  'Trusted by 3,000+ Clients',
-  'GIA Certified',
+  'CUSTOM DESIGN EXPERTS',
+  'NATURAL & LAB DIAMONDS',
+  'WORLDWIDE SHIPPING',
+  'TRUSTED BY 2,000+ CLIENTS',
 ];
 
 export default function TrustBar() {
   return (
-    <div className="bg-[#141414] border-t border-b border-[#2A2A2A] py-3 md:py-[14px] px-5 md:px-16">
-      <div className="max-w-[1400px] mx-auto flex flex-wrap items-center justify-center gap-x-0 gap-y-2">
-        {TRUST_ITEMS.map((item, i) => (
-          <span
-            key={item}
-            className={`font-body text-[10px] md:text-[11px] font-semibold tracking-[0.1em] md:tracking-[0.15em] uppercase text-white px-4 md:px-8 relative ${
-              i > 0 ? 'before:content-["·"] before:absolute before:left-0 before:text-brand-gold' : ''
-            }`}
-          >
-            {item}
-          </span>
+    <div className="bg-brand-surface border-t-2 border-b-2 border-brand-primary/10 py-6 md:py-[34px] px-5 md:px-[64px]">
+      <div className="max-w-[1312px] mx-auto flex flex-wrap items-center justify-between gap-4">
+        {TRUST_ITEMS.map((item) => (
+          <div key={item} className="flex items-center gap-3">
+            <div className="w-[25px] h-[20px] bg-brand-primary flex-shrink-0"
+                 style={{ clipPath: 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)' }} />
+            <span className="font-sub font-bold text-[14px] text-white tracking-[0.7px] uppercase">{item}</span>
+          </div>
         ))}
       </div>
     </div>

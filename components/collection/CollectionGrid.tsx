@@ -34,48 +34,56 @@ export default async function CollectionGrid({
   return (
     <div className="flex-1">
       <div className="flex justify-between items-center mb-7">
-        <span className="font-body text-[13px] text-[#9A9A9A]">{products.length} products</span>
+        <span className="font-body text-[14px] text-[#9ca3af]">{products.length} products</span>
         <Suspense fallback={null}>
           <SortSelector current={sort} />
         </Suspense>
       </div>
 
       {products.length === 0 ? (
-        <p className="font-body text-[#9A9A9A] py-10">No products found in this collection.</p>
+        <p className="font-body text-[#9ca3af] py-10">No products found in this collection.</p>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-[2px]">
           {products.map((product) => (
             <Link
               key={product.handle}
               href={`/product/${product.handle}`}
-              className="bg-[#141414] border border-[#2A2A2A] overflow-hidden group hover:border-brand-primary transition-colors"
+              className="bg-black border border-brand-border group hover:border-brand-secondary transition-colors"
             >
-              <div className="relative aspect-square bg-[#0f0f0f] overflow-hidden">
+              <div className="relative aspect-square bg-brand-card overflow-hidden">
                 {product.featuredImage ? (
                   <Image
                     src={product.featuredImage.url}
                     alt={product.featuredImage.altText || product.title}
                     fill
-                    className="object-cover group-hover:scale-104 transition-transform duration-400"
+                    className="object-cover group-hover:scale-[1.03] transition-transform duration-300"
                     sizes="(max-width: 768px) 50vw, 33vw"
                   />
                 ) : (
-                  <div className="h-full w-full bg-[#1A1A1A]" />
+                  <div className="h-full w-full bg-gradient-to-b from-[#1a1000] to-[#0a0800]" />
                 )}
                 {!product.availableForSale && (
-                  <span className="absolute top-3 left-3 bg-[#1A1A1A] border border-[#2A2A2A] text-white font-heading text-[9px] font-bold uppercase tracking-[1px] px-2 py-1">
+                  <span className="absolute top-3 left-3 bg-brand-card border border-brand-border text-white font-sub text-[10px] font-bold uppercase tracking-[1px] px-2 py-1">
                     Sold Out
                   </span>
                 )}
+                <div className="absolute inset-x-3 bottom-3 bg-black/75 border-t border-white/10 text-white text-[12px] tracking-[1.5px] uppercase text-center py-2.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                  QUICK VIEW
+                </div>
               </div>
-              <div className="p-4">
-                <h3 className="font-heading font-bold text-[13px] text-white uppercase mb-1">{product.title}</h3>
-                <p className="font-heading font-bold text-[15px] text-brand-primary">
-                  {new Intl.NumberFormat('en-US', {
-                    style: 'currency',
-                    currency: product.priceRange.minVariantPrice.currencyCode,
-                  }).format(Number(product.priceRange.minVariantPrice.amount))}
-                </p>
+              <div className="p-4 md:p-5">
+                <p className="font-body font-light text-[15px] text-white mb-1 leading-[22px]">{product.title}</p>
+                <div className="flex items-center justify-between mt-3">
+                  <span className="font-body font-light text-[18px] text-white">
+                    {new Intl.NumberFormat('en-US', {
+                      style: 'currency',
+                      currency: product.priceRange.minVariantPrice.currencyCode,
+                    }).format(Number(product.priceRange.minVariantPrice.amount))}
+                  </span>
+                  <span className="font-body text-[13px] text-brand-secondary tracking-[0.5px] uppercase group-hover:text-brand-primary transition-colors">
+                    VIEW →
+                  </span>
+                </div>
               </div>
             </Link>
           ))}

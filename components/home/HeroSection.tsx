@@ -1,69 +1,50 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-const BADGES = ['Clearer Skin', 'Sustained Energy', 'Stronger Immunity', 'Gut Health', 'Thyroid'];
-const TRUST = ['Certified Organic', 'Free Delivery Over £75', 'Made Fresh Daily', '30-Day Guarantee'];
-
 export default function HeroSection() {
   return (
-    <section className="bg-white py-12 md:py-[80px]">
-      <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-center">
-        <div>
-          <div className="flex flex-wrap items-center gap-2 md:gap-3 mb-6">
-            <span className="text-[#f4a81d] text-[16px]">★★★★★</span>
-            <span className="font-body text-[13px] md:text-[14px] font-medium text-[#555]">Excellent · 2,400+ verified reviews</span>
-            <span className="font-body text-[12px] font-bold text-brand-primary border border-brand-primary rounded px-2 py-[2px] tracking-[0.08em]">TRUSTPILOT</span>
-          </div>
-          <h1 className="font-heading font-extrabold text-[44px] md:text-[72px] leading-[1.05] text-[#0d0d0d]">
-            92 minerals.
-          </h1>
-          <h1 className="font-accent font-black italic text-[44px] md:text-[72px] leading-[1.05] text-brand-primary">
-            One jar.
-          </h1>
-          <h1 className="font-heading font-extrabold text-[44px] md:text-[72px] leading-[1.05] text-[#0d0d0d] mb-6">
-            Endless results.
-          </h1>
-          <p className="font-body text-[16px] md:text-[18px] text-[#555] leading-[1.6] mb-8 max-w-[480px]">
-            Wildcrafted from the pristine shores of St. Lucia, our sea moss delivers complete nutrition in its most natural form.
-          </p>
-          <div className="flex flex-wrap gap-2 mb-8">
-            {BADGES.map((badge) => (
-              <span key={badge} className="bg-badge-bg text-badge-text font-body font-semibold text-[13px] rounded-[100px] px-3 py-1">
-                {badge}
-              </span>
-            ))}
-          </div>
-          <div className="flex flex-col sm:flex-row gap-4 flex-wrap mb-10">
-            <Link
-              href="/collections/all"
-              className="bg-brand-primary text-white font-body font-semibold text-[16px] px-8 py-4 rounded-lg tracking-[0.02em] hover:opacity-90 transition-opacity text-center"
-            >
-              Shop Full Spectrum
-            </Link>
-            <Link
-              href="/collections/all"
-              className="border-[1.5px] border-[#0d0d0d] text-[#0d0d0d] font-body font-semibold text-[16px] px-8 py-4 rounded-lg tracking-[0.02em] hover:bg-[#0d0d0d] hover:text-white transition-colors text-center"
-            >
-              View All Products
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            {TRUST.map((item) => (
-              <div key={item} className="flex items-center gap-2">
-                <span className="text-brand-primary font-bold text-[16px]">✓</span>
-                <span className="font-body text-[13px] md:text-[14px] font-medium">{item}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="flex justify-center items-center order-first md:order-last">
-          <Image
-            src="/product-full-spectrum.png"
-            alt="Full Spectrum Sea Moss Gel"
-            width={500}
-            height={600}
-            className="object-contain max-h-[360px] md:max-h-[600px]"
-          />
+    <section className="relative min-h-[600px] md:min-h-[831px] bg-black overflow-hidden flex items-center">
+      {/* Full-bleed hero image */}
+      <div className="absolute inset-0">
+        <Image
+          src="/hero-pendant.png"
+          alt="Diamond Jesus piece pendant on rope chain"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-right"
+        />
+        {/* Dark overlay left side for text legibility */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/20" />
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10 px-5 md:px-[64px] max-w-[680px]">
+        <p className="font-sub font-bold text-[12px] text-brand-primary tracking-[3.6px] uppercase mb-4">
+          PREMIUM JEWELRY
+        </p>
+        <h1
+          className="font-heading text-[44px] md:text-[96px] text-white leading-none tracking-[-2.4px] mb-8"
+          style={{ textShadow: '0px 0px 20px rgba(255,215,0,0.3)' }}
+        >
+          BUILT TO LAST.<br />MADE TO BE WORN.
+        </h1>
+        <p className="font-body font-light italic text-[16px] md:text-[20px] text-[#d1d5db] leading-[28px] max-w-[565px] mb-12">
+          Chains, pendants, bracelets, and custom pieces crafted to stand out — not blend in. From everyday shine to once-in-a-lifetime pieces.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-4">
+          <Link
+            href="/collections/all"
+            className="inline-flex items-center justify-center border border-white text-white font-body text-[14px] tracking-[1px] uppercase px-7 py-[13px] hover:bg-white hover:text-black transition-colors"
+          >
+            SHOP BESTSELLERS
+          </Link>
+          <Link
+            href="/pages/custom"
+            className="inline-flex items-center justify-center border border-white/40 text-white font-body text-[14px] tracking-[1px] uppercase px-7 py-[13px] hover:border-white transition-colors"
+          >
+            CREATE YOUR CUSTOM PIECE
+          </Link>
         </div>
       </div>
     </section>
